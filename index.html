@@ -3241,7 +3241,7 @@
   var galleryShow = null;
   var galleryShown = 0;
 
-  function t(key) {
+  function tr(key) {
     var table = MSG[lang] || MSG.ko;
     return (table[key] !== undefined) ? table[key] : MSG.ko[key];
   }
@@ -3409,7 +3409,7 @@
   function setMenu(open) {
     mobileMenu.classList.toggle('is-open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.setAttribute('aria-label', open ? t('menuClose') : t('menuOpen'));
+    menuBtn.setAttribute('aria-label', open ? tr('menuClose') : tr('menuOpen'));
   }
   menuBtn.addEventListener('click', function () {
     setMenu(!mobileMenu.classList.contains('is-open'));
@@ -3513,13 +3513,13 @@
   var copyBtn = document.getElementById('copy-address');
   var copyText = document.getElementById('copy-btn-text');
   var copyTimer = null;
-  function addressText() { return t('address'); }
+  function addressText() { return tr('address'); }
 
   function copyFeedback(message) {
     if (!copyText) return;
     copyText.textContent = message;
     if (copyTimer) clearTimeout(copyTimer);
-    copyTimer = setTimeout(function () { copyText.textContent = t('copyAddr'); }, 2600);
+    copyTimer = setTimeout(function () { copyText.textContent = tr('copyAddr'); }, 2600);
   }
 
   function legacyCopy(text) {
@@ -3554,10 +3554,10 @@
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {
       if (legacyCopy(addressText())) {
-        copyFeedback(t('addrCopied'));
+        copyFeedback(tr('addrCopied'));
       } else {
         selectAddressText();
-        copyFeedback(t('addrHold'));
+        copyFeedback(tr('addrHold'));
       }
     });
   }
@@ -3591,13 +3591,13 @@
   /* ---------- 문자로 보낼 예약 내용 ---------- */
   function buildMessage(data) {
     var lines = [
-      t('smsHead'),
-      t('kName') + ': ' + data.name,
-      t('kPhone') + ': ' + data.phone,
-      t('kProgram') + ': ' + data.program,
-      t('kWhen') + ': ' + prettyDate(data.date) + ' ' + data.timeText
+      tr('smsHead'),
+      tr('kName') + ': ' + data.name,
+      tr('kPhone') + ': ' + data.phone,
+      tr('kProgram') + ': ' + data.program,
+      tr('kWhen') + ': ' + prettyDate(data.date) + ' ' + data.timeText
     ];
-    if (data.memo) lines.push(t('kMemo') + ': ' + data.memo);
+    if (data.memo) lines.push(tr('kMemo') + ': ' + data.memo);
     return lines.join('\n');
   }
 
@@ -3648,13 +3648,13 @@
       var legacyOk = legacyCopy(text);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () {
-          copyFeedbackMsg(t('msgCopied'));
+          copyFeedbackMsg(tr('msgCopied'));
         }, function () {
-          copyFeedbackMsg(legacyOk ? t('msgCopied') : t('msgBlocked'));
+          copyFeedbackMsg(legacyOk ? tr('msgCopied') : tr('msgBlocked'));
         });
         return;
       }
-      copyFeedbackMsg(legacyOk ? t('msgCopied') : t('msgBlocked'));
+      copyFeedbackMsg(legacyOk ? tr('msgCopied') : tr('msgBlocked'));
     });
   }
 
@@ -3663,7 +3663,7 @@
     smsLink.addEventListener('click', function () {
       setTimeout(function () {
         if (!copyStatus || copyStatus.textContent) return;
-        copyStatus.textContent = t('smsFallback');
+        copyStatus.textContent = tr('smsFallback');
       }, 1600);
     });
   }
