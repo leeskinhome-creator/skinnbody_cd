@@ -881,6 +881,121 @@
   .btn-submit:hover { opacity: .95; }
   .btn-submit:active { transform: translateY(1px); }
 
+  /* ---------- 전화·문자 예약 연결 ---------- */
+  .btn-call-head {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 15px;
+    border: 1px solid var(--sand-300);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--wood-900);
+    font-family: var(--font-eng);
+    font-size: .83rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-call-head .ic { color: var(--sage-600); }
+  .btn-call-head:hover { border-color: var(--wood-800); background: var(--sand-50); }
+  @media (min-width: 1080px) { .btn-call-head { display: inline-flex; } }
+
+  .mobile-menu .mobile-call {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 6px;
+    padding: 13px 14px;
+    border: 1px solid var(--sand-300);
+    border-radius: 13px;
+    background: #FFFFFF;
+    font-family: var(--font-eng);
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--wood-900);
+  }
+  .mobile-menu .mobile-call .ic { color: var(--sage-600); }
+
+  .side-call {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 13px 15px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .13);
+    border: 1px solid rgba(255, 255, 255, .26);
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .side-call:hover { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .4); }
+  .side-call:active { transform: translateY(1px); }
+  .side-call .call-ic {
+    width: 38px; height: 38px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: var(--sand-50);
+    color: var(--wood-900);
+  }
+  .side-call .call-text { display: grid; gap: 1px; min-width: 0; }
+  .side-call .call-k { font-size: .68rem; font-weight: 600; letter-spacing: .06em; color: var(--sand-300); }
+  .side-call .call-num { font-family: var(--font-eng); font-size: 1.12rem; font-weight: 600; line-height: 1.22; letter-spacing: .01em; color: #FFFFFF; }
+
+  .form-or {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 13px;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--wood-700);
+  }
+  .form-or::before, .form-or::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--line-soft); }
+
+  .btn-call {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 15px 16px;
+    border: 1.5px solid var(--wood-800);
+    border-radius: 16px;
+    background: #FFFFFF;
+    color: var(--wood-900);
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  .btn-call .num { font-family: var(--font-eng); font-size: 1.04em; font-weight: 600; letter-spacing: .01em; }
+  .btn-call .ic { color: var(--sage-600); }
+  .btn-call:hover { background: var(--wood-900); color: var(--sand-50); }
+  .btn-call:hover .ic { color: var(--sand-200); }
+
+  .form-hint { margin-top: 11px; font-size: .72rem; line-height: 1.6; text-align: center; color: var(--wood-700); }
+
+  .loc-item .v a { color: var(--wood-900); text-decoration: none; border-bottom: 1px solid var(--sand-300); }
+  .loc-item .v a:hover { border-bottom-color: var(--wood-800); }
+
+  .foot-phone { color: var(--sand-300); }
+  .foot-phone a {
+    font-family: var(--font-eng);
+    font-size: .95rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: #FFFFFF;
+    text-decoration: none;
+  }
+  .foot-phone a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
   /* ==================== 6. LOCATION ==================== */
   .location { background: var(--sand-100); border-top: 1px solid var(--sand-200); }
   .location-grid { display: grid; gap: 30px; }
@@ -1187,23 +1302,29 @@
     color: var(--wood-900);
   }
   @media (min-width: 560px) { .modal-card h3 { font-size: 1.26rem; } }
-  #reservation-summary {
-    display: grid;
-    gap: 7px;
+  .msg-cap {
     margin-top: 18px;
-    padding: 15px;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--wood-700);
+    text-align: left;
+  }
+  .msg-box {
+    margin-top: 6px;
+    padding: 14px 15px;
     border-radius: 15px;
     background: var(--sand-50);
     border: 1px solid var(--sand-200);
     text-align: left;
+    font-size: .79rem;
+    line-height: 1.72;
+    color: var(--wood-900);
+    white-space: pre-wrap;
+    word-break: break-word;
+    -webkit-user-select: text;
+    user-select: text;
   }
-  .sum-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; font-size: .78rem; line-height: 1.55; }
-  .sum-row .k { color: var(--wood-700); flex-shrink: 0; }
-  .sum-row .v { font-weight: 700; text-align: right; color: var(--wood-900); word-break: break-all; }
-  .sum-row .v.is-sage { color: var(--sage-700); }
-  .sum-memo { display: block; padding-top: 8px; border-top: 1px solid var(--sand-200); }
-  .sum-memo .k { display: block; margin-bottom: 3px; }
-  .sum-memo .v { display: block; font-weight: 500; text-align: left; }
   .modal-note { margin-top: 16px; font-size: .76rem; line-height: 1.75; color: var(--wood-700); }
   .modal-note strong { color: var(--wood-900); font-weight: 700; }
   .btn-modal-ok {
@@ -1221,6 +1342,66 @@
     transition: opacity .2s;
   }
   .btn-modal-ok:hover { opacity: .95; }
+  .modal-actions { display: grid; gap: 10px; margin-top: 18px; }
+  .btn-sms {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--sage-500) 0%, var(--sage-600) 100%);
+    color: #FFFFFF;
+    font-size: .92rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    box-shadow: 0 16px 30px -20px rgba(63, 82, 68, .95);
+  }
+  .btn-sms:hover { opacity: .95; }
+  .btn-call-out {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px;
+    border: 1.5px solid var(--wood-800);
+    border-radius: 15px;
+    background: #FFFFFF;
+    color: var(--wood-900);
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .btn-call-out:hover { background: var(--sand-50); }
+  .btn-copy-msg {
+    padding: 9px;
+    border: none;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--wood-700);
+    font-size: .76rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .btn-copy-msg:hover { color: var(--wood-900); }
+  .copy-status { margin-top: 8px; font-size: .72rem; line-height: 1.55; color: var(--sage-700); }
+  .copy-status:empty { display: none; }
+  .btn-modal-close {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    border: none;
+    border-radius: 13px;
+    background: var(--sand-100);
+    color: var(--wood-800);
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-modal-close:hover { background: var(--sand-200); }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -1250,6 +1431,8 @@
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5.4"/><path d="M12 7.8h.02"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.6 4h6.4v6.4"/><path d="M20 4l-8.6 8.6"/><path d="M18 14.2v5.2a1.6 1.6 0 0 1-1.6 1.6H5.4a1.6 1.6 0 0 1-1.6-1.6V8.6A1.6 1.6 0 0 1 5.4 7h5.2"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4.1"/><path d="M17.1 6.9h.02"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.3 4.2 4.4a1.9 1.9 0 0 0-1.1 2c.7 6.2 5.5 11 11.7 11.7a1.9 1.9 0 0 0 2-1.1l1.1-2.4-4.2-1.8-1.4 1.7a12.6 12.6 0 0 1-5.6-5.6l1.7-1.4z"/></symbol>
+    <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4.4 5.6h15.2v9.6H12l-4.8 3.4v-3.4H4.4z"/><path d="M8.4 9.6h7.2M8.4 12.4h4.4"/></symbol>
   </defs>
 </svg>
 
@@ -1269,6 +1452,10 @@
     </nav>
 
     <div class="header-actions">
+      <a class="btn-call-head" href="tel:010-5000-7937" aria-label="전화 예약 010-5000-7937">
+        <svg class="ic ic--15" aria-hidden="true"><use href="#i-phone"></use></svg>
+        <span>010-5000-7937</span>
+      </a>
       <a class="btn-reserve" href="#reservation">
         <svg class="ic ic--15" aria-hidden="true"><use href="#i-cal"></use></svg>
         <span>프라이빗 예약</span>
@@ -1285,6 +1472,10 @@
       <a href="#programs">케어 프로그램</a>
       <a href="#reservation">1:1 예약 신청</a>
       <a href="#location">오시는 길</a>
+      <a class="mobile-call" href="tel:010-5000-7937">
+        <svg class="ic ic--16" aria-hidden="true"><use href="#i-phone"></use></svg>
+        <span>010-5000-7937 전화 예약</span>
+      </a>
       <a class="mobile-cta" href="#reservation">1:1 프라이빗 예약 신청하기</a>
     </div>
   </div>
@@ -1530,11 +1721,19 @@
                 </div>
               </div>
             </div>
+
+            <a class="side-call" href="tel:010-5000-7937">
+              <span class="call-ic" aria-hidden="true"><svg class="ic ic--20"><use href="#i-phone"></use></svg></span>
+              <span class="call-text">
+                <span class="call-k">전화 예약</span>
+                <span class="call-num">010-5000-7937</span>
+              </span>
+            </a>
           </div>
 
           <p class="side-note">
             <svg class="ic ic--13" aria-hidden="true"><use href="#i-info"></use></svg>
-            <span>예약 신청 접수 후 원장 확인을 거쳐 확정 안내 문자를 발송해 드립니다.</span>
+            <span>문자나 전화로 예약을 남겨 주시면 원장님이 직접 확인한 뒤 확정 안내를 드립니다.</span>
           </p>
         </div>
 
@@ -1602,8 +1801,17 @@
 
           <button class="btn-submit" type="submit">
             <svg class="ic ic--16" aria-hidden="true"><use href="#i-cal"></use></svg>
-            <span>1:1 프라이빗 예약 신청하기</span>
+            <span>예약 내용 확인하고 보내기</span>
           </button>
+
+          <p class="form-or">또는</p>
+
+          <a class="btn-call" href="tel:010-5000-7937">
+            <span aria-hidden="true">📞</span>
+            <span><span class="num">010-5000-7937</span> 전화 예약하기</span>
+          </a>
+
+          <p class="form-hint">작성하신 내용은 문자로 바로 보내실 수 있어요. 급하시면 위 번호로 전화 주세요.</p>
         </form>
       </div>
     </div>
@@ -1647,6 +1855,15 @@
                 <p class="k">Private Operation</p>
                 <p class="v">100% 사전 예약제 프라이빗 운영</p>
                 <p class="d">고객님 간의 동선이 겹치지 않도록 예약 시간 조율 후 단독 편백나무 룸에서 집중 케어를 진행합니다.</p>
+              </div>
+            </div>
+
+            <div class="loc-item">
+              <span class="mark is-sage" aria-hidden="true"><svg class="ic ic--20"><use href="#i-phone"></use></svg></span>
+              <div>
+                <p class="k">Phone</p>
+                <p class="v"><a href="tel:010-5000-7937">010-5000-7937</a></p>
+                <p class="d">전화 주시면 원하시는 날짜와 시간을 바로 확인해 드립니다. 예약 문의는 운영 시간(10:00 – 21:00) 안에 받고 있습니다.</p>
               </div>
             </div>
 
@@ -1708,7 +1925,16 @@
         <div class="foot-meta">
           <p>서울 강남구 청담동 122-35 신원아침도시마인 3층 312호</p>
           <p>건물 내 주차장 완비 (주차 지원) · 100% 사전 예약제 프라이빗 운영</p>
+          <p class="foot-phone">예약 전화 <a href="tel:010-5000-7937">010-5000-7937</a></p>
         </div>
+        <a class="foot-ig foot-call" href="tel:010-5000-7937" aria-label="전화 예약 010-5000-7937">
+          <span class="foot-ig-mark" aria-hidden="true"><svg class="ic ic--16"><use href="#i-phone"></use></svg></span>
+          <span class="foot-ig-text">
+            <span class="foot-ig-k">Phone</span>
+            <span class="foot-ig-v">010-5000-7937</span>
+          </span>
+          <svg class="ic ic--13" aria-hidden="true"><use href="#i-phone"></use></svg>
+        </a>
         <a class="foot-ig" href="https://www.instagram.com/sknnbody.cd/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 @sknnbody.CD (새 창에서 열기)">
           <span class="foot-ig-mark" aria-hidden="true"><svg class="ic ic--16"><use href="#i-instagram"></use></svg></span>
           <span class="foot-ig-text">
@@ -1726,6 +1952,7 @@
         <a href="#programs">프로그램</a>
         <a href="#reservation">예약 신청</a>
         <a href="#location">오시는 길</a>
+        <a href="tel:010-5000-7937">전화 예약</a>
       </div>
     </div>
   </div>
@@ -1734,15 +1961,30 @@
 <!-- ==================== 예약 확인 모달 ==================== -->
 <div class="modal" id="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
   <div class="modal-card">
-    <div class="modal-check" aria-hidden="true"><svg class="ic ic--28"><use href="#i-check"></use></svg></div>
-    <p class="eyebrow">Reservation Received</p>
-    <h3 id="modal-title">예약 상담 신청이 접수되었습니다</h3>
+    <div class="modal-check" aria-hidden="true"><svg class="ic ic--28"><use href="#i-sms"></use></svg></div>
+    <p class="eyebrow">Send Your Reservation</p>
+    <h3 id="modal-title">예약 내용을<br>문자로 보내 주세요</h3>
 
-    <div id="reservation-summary"></div>
+    <p class="msg-cap">문자로 보낼 내용 · 길게 눌러 복사할 수 있어요</p>
+    <div class="msg-box" id="msg-box" aria-live="polite"></div>
 
-    <p class="modal-note">40년 경력 원장 확인 후 기재해주신 연락처로<br><strong>최종 예약 확정 안내</strong>를 드리겠습니다. 감사합니다.</p>
+    <p class="modal-note">아래 <strong>문자로 예약 보내기</strong>를 누르면 문자 앱이 열리고 내용이 그대로 채워집니다. 보내기만 누르시면 원장님이 확인 후 <strong>확정 안내</strong>를 드립니다.</p>
 
-    <button class="btn-modal-ok" type="button" id="modal-ok">확인</button>
+    <div class="modal-actions">
+      <a class="btn-sms" id="sms-link" href="sms:010-5000-7937">
+        <span aria-hidden="true">💬</span>
+        <span>문자로 예약 보내기</span>
+      </a>
+      <a class="btn-call-out" href="tel:010-5000-7937">
+        <span aria-hidden="true">📞</span>
+        <span>바로 전화하기 · 010-5000-7937</span>
+      </a>
+      <button class="btn-copy-msg" type="button" id="copy-msg">문자 내용 복사하기</button>
+    </div>
+
+    <p class="copy-status" id="copy-status" aria-live="polite"></p>
+
+    <button class="btn-modal-close" type="button" id="modal-ok">닫기</button>
   </div>
 </div>
 
@@ -1759,7 +2001,12 @@
   var timeSelect = document.getElementById('res-time');
   var modal = document.getElementById('confirmation-modal');
   var modalOk = document.getElementById('modal-ok');
-  var summaryBox = document.getElementById('reservation-summary');
+  var msgBox = document.getElementById('msg-box');
+  var smsLink = document.getElementById('sms-link');
+  var copyMsgBtn = document.getElementById('copy-msg');
+  var copyStatus = document.getElementById('copy-status');
+  var lastData = null;
+  var RES_PHONE = '010-5000-7937';
   var lastFocus = null;
 
   /* ---------- 헤더 그림자 ---------- */
@@ -1921,21 +2168,7 @@
     });
   }
 
-  /* ---------- 요약 만들기 ---------- */
-  function row(label, value, sage) {
-    var wrap = document.createElement('div');
-    wrap.className = 'sum-row';
-    var k = document.createElement('span');
-    k.className = 'k';
-    k.textContent = label;
-    var v = document.createElement('span');
-    v.className = 'v' + (sage ? ' is-sage' : '');
-    v.textContent = value;
-    wrap.appendChild(k);
-    wrap.appendChild(v);
-    return wrap;
-  }
-
+  /* ---------- 날짜·시간 표시 ---------- */
   function prettyDate(value) {
     if (!value) return '';
     var parts = value.split('-');
@@ -1951,24 +2184,30 @@
     return opt && opt.value ? opt.textContent : '';
   }
 
-  function renderSummary(data) {
-    summaryBox.innerHTML = '';
-    summaryBox.appendChild(row('성함 / 연락처', data.name + ' (' + data.phone + ')'));
-    summaryBox.appendChild(row('희망 일정', prettyDate(data.date) + ' ' + data.timeText));
-    summaryBox.appendChild(row('선택 프로그램', data.program, true));
-    if (data.memo) {
-      var memo = document.createElement('div');
-      memo.className = 'sum-row sum-memo';
-      var k = document.createElement('span');
-      k.className = 'k';
-      k.textContent = '요청사항';
-      var v = document.createElement('span');
-      v.className = 'v';
-      v.textContent = data.memo;
-      memo.appendChild(k);
-      memo.appendChild(v);
-      summaryBox.appendChild(memo);
-    }
+  /* ---------- 문자로 보낼 예약 내용 ---------- */
+  function buildMessage(data) {
+    var lines = [
+      '[Skin, body_CD 예약 신청]',
+      '성함: ' + data.name,
+      '연락처: ' + data.phone,
+      '프로그램: ' + data.program,
+      '희망 일시: ' + prettyDate(data.date) + ' ' + data.timeText
+    ];
+    if (data.memo) lines.push('요청사항: ' + data.memo);
+    return lines.join('\n');
+  }
+
+  function prepareSmsLink(data) {
+    if (copyStatus) copyStatus.textContent = '';
+    if (!smsLink) return;
+    smsLink.setAttribute('href', smsHref(buildMessage(data)));
+  }
+
+  /* 아이폰은 &body=, 안드로이드는 ?body= 를 문자 앱이 가장 잘 읽습니다 */
+  function smsHref(text) {
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    return 'sms:' + RES_PHONE + (isIOS ? '&body=' : '?body=') + encodeURIComponent(text);
   }
 
   /* ---------- 모달 ---------- */
@@ -1992,6 +2231,38 @@
     if (ev.key === 'Escape') { closeModal(); return; }
     if (ev.key === 'Tab') { ev.preventDefault(); modalOk.focus(); }
   });
+
+  /* ---------- 문자 내용 복사 (문자 앱이 안 열리는 화면용) ---------- */
+  function copyFeedbackMsg(message) {
+    if (copyStatus) copyStatus.textContent = message;
+  }
+
+  if (copyMsgBtn) {
+    copyMsgBtn.addEventListener('click', function () {
+      if (!lastData) return;
+      var text = buildMessage(lastData);
+      var legacyOk = legacyCopy(text);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          copyFeedbackMsg('문자 내용이 복사되었습니다. 문자 앱에 붙여넣어 주세요.');
+        }, function () {
+          copyFeedbackMsg(legacyOk ? '문자 내용이 복사되었습니다. 문자 앱에 붙여넣어 주세요.' : '복사가 막혀 있어요. 위 내용을 길게 눌러 복사해 주세요.');
+        });
+        return;
+      }
+      copyFeedbackMsg(legacyOk ? '문자 내용이 복사되었습니다. 문자 앱에 붙여넣어 주세요.' : '복사가 막혀 있어요. 위 내용을 길게 눌러 복사해 주세요.');
+    });
+  }
+
+  /* 문자 앱이 열리지 않는 화면(미니앱 등)을 위한 안내 */
+  if (smsLink) {
+    smsLink.addEventListener('click', function () {
+      setTimeout(function () {
+        if (!copyStatus || copyStatus.textContent) return;
+        copyStatus.textContent = '문자 앱이 열리지 않으면 위 내용을 길게 눌러 복사한 뒤 ' + RES_PHONE + '로 보내 주세요.';
+      }, 1600);
+    });
+  }
 
   /* ---------- 제출 ---------- */
   function fieldError(node) {
@@ -2021,10 +2292,12 @@
       memo: document.getElementById('client-memo').value.trim()
     };
 
-    renderSummary(data);
+    lastData = data;
+    if (msgBox) msgBox.textContent = buildMessage(data);
+    prepareSmsLink(data);
     openModal();
 
-    /* 신청 내용을 미니앱 저장값에 한 건씩 남겨 둡니다 */
+    /* 이 브라우저에만 남는 보조 기록입니다. 실제 전달은 문자·전화로 합니다 */
     try {
       var ts = Date.now();
       localStorage.setItem('sb_res_' + ts, JSON.stringify({
@@ -2032,9 +2305,6 @@
         name: data.name, phone: data.phone, memo: data.memo
       }));
     } catch (e) {}
-
-    form.reset();
-    if (dateInput) dateInput.min = todayISO();
   });
 })();
 </script>
