@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF8F5">
+<title>Skin, body_CD | 청담 프라이빗 에스테틱</title>
+<style>
+  /* ==========================================================
+     Skin, body_CD — 청담 프라이빗 에스테틱
+     오프라인 미니앱용: 외부 폰트·CDN·이미지 없이 단일 파일로 동작
+     ========================================================== */
+
+  :root {
+    color-scheme: light;
+    --sand-50: #FAF8F5;
+    --sand-100: #F4EFE6;
+    --sand-200: #E8DFD1;
+    --sand-300: #D6C7B2;
+    --wood-700: #5C4636;
+    --wood-800: #463325;
+    --wood-900: #2E2016;
+    --sage-100: #EBF0EC;
+    --sage-500: #6D8273;
+    --sage-600: #556B5B;
+    --sage-700: #3F5244;
+
+    --line: rgba(92, 70, 54, .14);
+    --line-soft: rgba(214, 199, 178, .55);
+
+    --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+    --font-serif: 'Hahmlet', 'Nanum Myeongjo', 'Apple SD Gothic Neo', Georgia, serif;
+    --font-eng: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
+
+    --shadow-xs: 0 1px 2px rgba(46, 32, 22, .05);
+    --shadow-sm: 0 6px 18px -12px rgba(46, 32, 22, .28);
+    --shadow-md: 0 14px 32px -18px rgba(46, 32, 22, .34);
+    --shadow-lg: 0 30px 60px -28px rgba(46, 32, 22, .45);
+
+    --header-h: 68px;
+    --pad: 16px;
+    --maxw: 1120px;
+  }
+
+  @media (min-width: 560px) { :root { --header-h: 76px; --pad: 24px; } }
+  @media (min-width: 1080px) { :root { --pad: 32px; } }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 12px);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--sand-50);
+    color: var(--wood-900);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--sage-600); outline-offset: 2px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  .ic {
+    width: 18px; height: 18px; flex-shrink: 0;
+    fill: none; stroke: currentColor; stroke-width: 1.7;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .ic--13 { width: 13px; height: 13px; }
+  .ic--15 { width: 15px; height: 15px; }
+  .ic--16 { width: 16px; height: 16px; }
+  .ic--20 { width: 20px; height: 20px; }
+  .ic--22 { width: 22px; height: 22px; }
+  .ic--24 { width: 24px; height: 24px; }
+  .ic--28 { width: 28px; height: 28px; }
+
+  .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+
+  /* ==================== 1. HEADER ==================== */
+  .site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    background: rgba(250, 248, 245, .9);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    border-bottom: 1px solid rgba(92, 70, 54, .12);
+    transition: box-shadow .3s ease, background .3s ease;
+  }
+  .site-header.is-scrolled {
+    background: rgba(250, 248, 245, .96);
+    box-shadow: 0 10px 26px -22px rgba(46, 32, 22, .7);
+  }
+  .header-inner {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+  .brand { display: flex; flex-direction: column; text-decoration: none; min-width: 0; }
+  .brand-name {
+    font-family: var(--font-eng);
+    font-size: 1.32rem;
+    font-weight: 600;
+    letter-spacing: .015em;
+    line-height: 1.05;
+    color: var(--wood-900);
+    white-space: nowrap;
+  }
+  .brand-sub {
+    margin-top: 4px;
+    font-size: 8.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--sage-600);
+    white-space: nowrap;
+  }
+  @media (min-width: 560px) {
+    .brand-name { font-size: 1.6rem; }
+    .brand-sub { font-size: 10px; letter-spacing: .22em; }
+  }
+
+  .nav { display: none; }
+  @media (min-width: 940px) {
+    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav a {
+      font-size: .855rem;
+      font-weight: 600;
+      color: var(--wood-800);
+      text-decoration: none;
+      letter-spacing: .005em;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .nav a:hover { color: var(--sage-600); border-bottom-color: rgba(85, 107, 91, .35); }
+  }
+
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+  .btn-reserve {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--wood-800) 0%, var(--wood-900) 100%);
+    color: var(--sand-50);
+    text-decoration: none;
+    font-size: .79rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    box-shadow: 0 8px 18px -12px rgba(46, 32, 22, .9);
+    transition: opacity .2s, transform .2s;
+  }
+  .btn-reserve .ic { color: var(--sand-200); }
+  .btn-reserve:hover { opacity: .94; transform: translateY(-1px); }
+  @media (min-width: 560px) { .btn-reserve { display: inline-flex; } }
+
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px; height: 42px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    background: transparent;
+    color: var(--wood-900);
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .menu-btn:hover { background: rgba(232, 223, 209, .6); }
+  .menu-btn[aria-expanded="true"] { background: rgba(232, 223, 209, .8); }
+  @media (min-width: 940px) { .menu-btn { display: none; } }
+
+  .mobile-menu {
+    display: none;
+    background: var(--sand-50);
+    border-bottom: 1px solid var(--sand-200);
+    box-shadow: 0 24px 40px -28px rgba(46, 32, 22, .55);
+  }
+  .mobile-menu.is-open { display: block; }
+  @media (min-width: 940px) { .mobile-menu.is-open { display: none; } }
+  .mobile-menu-inner { max-width: var(--maxw); margin: 0 auto; padding: 6px var(--pad) 22px; }
+  .mobile-menu a {
+    display: block;
+    padding: 13px 14px;
+    border-radius: 13px;
+    font-size: .98rem;
+    font-weight: 600;
+    color: var(--wood-900);
+    text-decoration: none;
+  }
+  .mobile-menu a:active { background: var(--sand-100); }
+  .mobile-menu .mobile-cta {
+    margin-top: 10px;
+    padding: 15px 14px;
+    text-align: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--wood-800) 0%, var(--wood-900) 100%);
+    color: var(--sand-50);
+    font-size: .88rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+  }
+  .mobile-menu .mobile-cta:active { background: var(--wood-900); }
+
+  /* ==================== 2. HERO ==================== */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--sand-100);
+    padding: calc(var(--header-h) + 34px) 0 52px;
+  }
+  @media (min-width: 560px) { .hero { padding: calc(var(--header-h) + 46px) 0 64px; } }
+  @media (min-width: 940px) { .hero { padding: calc(var(--header-h) + 62px) 0 88px; } }
+
+  .glow { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(58px); }
+  .glow-a { top: -100px; right: -90px; width: min(72vw, 400px); aspect-ratio: 1; background: rgba(109, 130, 115, .2); }
+  .glow-b { bottom: -120px; left: -100px; width: min(72vw, 400px); aspect-ratio: 1; background: rgba(92, 70, 54, .16); }
+
+  .hero-grid { position: relative; z-index: 1; display: grid; gap: 36px; }
+  @media (min-width: 940px) {
+    .hero-grid { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: 56px; align-items: center; }
+  }
+
+  .hero-copy { text-align: center; }
+  @media (min-width: 940px) { .hero-copy { text-align: left; } }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .82);
+    border: 1px solid var(--sand-300);
+    color: var(--wood-800);
+    font-size: .70rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    box-shadow: var(--shadow-xs);
+  }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sage-600); flex-shrink: 0; }
+  @media (min-width: 560px) { .badge { font-size: .76rem; padding: 8px 16px; } }
+
+  .hero h1 {
+    margin-top: 18px;
+    font-family: var(--font-serif);
+    font-size: 1.66rem;
+    font-weight: 600;
+    line-height: 1.38;
+    letter-spacing: -.02em;
+    color: var(--wood-900);
+  }
+  .hero h1 .accent { color: var(--sage-700); }
+  @media (min-width: 520px) { .hero h1 { font-size: 1.92rem; } }
+  @media (min-width: 940px) { .hero h1 { font-size: 2.16rem; margin-top: 22px; } }
+  @media (min-width: 1080px) { .hero h1 { font-size: 2.34rem; } }
+
+  .hero-lead {
+    margin: 18px auto 0;
+    max-width: 33em;
+    font-size: .925rem;
+    line-height: 1.8;
+    color: var(--wood-700);
+  }
+  .hero-lead strong { font-weight: 700; color: var(--wood-800); }
+  .hero-lead .ph { color: var(--sage-700); font-weight: 700; }
+  @media (min-width: 560px) { .hero-lead { font-size: .965rem; margin-top: 20px; } }
+  @media (min-width: 940px) { .hero-lead { margin-left: 0; margin-right: 0; } }
+
+  .cta-row { display: flex; flex-direction: column; gap: 11px; margin-top: 26px; }
+  @media (min-width: 560px) { .cta-row { flex-direction: row; justify-content: center; gap: 13px; } }
+  @media (min-width: 940px) { .cta-row { justify-content: flex-start; } }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 26px;
+    border-radius: 17px;
+    border: 1px solid transparent;
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity .2s, transform .2s, background .2s, border-color .2s;
+  }
+  .btn:active { transform: translateY(1px); }
+  @media (min-width: 560px) { .btn { padding: 16px 30px; font-size: .93rem; } }
+  .btn-dark {
+    background: linear-gradient(135deg, var(--wood-800) 0%, var(--wood-900) 100%);
+    color: var(--sand-50);
+    box-shadow: 0 16px 30px -20px rgba(46, 32, 22, .95);
+  }
+  .btn-dark:hover { opacity: .95; }
+  .btn-light {
+    background: #FFFFFF;
+    color: var(--wood-900);
+    border-color: var(--sand-300);
+    box-shadow: var(--shadow-xs);
+  }
+  .btn-light:hover { background: var(--sand-50); }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 26px auto 0;
+    padding-top: 22px;
+    border-top: 1px solid rgba(214, 199, 178, .8);
+    max-width: 420px;
+    text-align: left;
+  }
+  @media (min-width: 940px) { .metrics { margin-left: 0; margin-right: 0; margin-top: 30px; } }
+  .metric-num {
+    font-family: var(--font-eng);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: .005em;
+    line-height: 1.2;
+    color: var(--wood-900);
+  }
+  .metric-num.is-sage { color: var(--sage-700); }
+  .metric-cap { margin-top: 4px; font-size: .69rem; line-height: 1.45; color: var(--wood-700); }
+  @media (min-width: 560px) {
+    .metric-num { font-size: 1.24rem; }
+    .metric-cap { font-size: .74rem; }
+  }
+
+  /* --- 우측 감성 비주얼 카드 (실제 편백나무 공간 사진 갤러리) --- */
+  .hero-visual {
+    position: relative;
+    border-radius: 26px;
+    background: #FFFFFF;
+    border: 1px solid var(--sand-200);
+    padding: 10px;
+    box-shadow: var(--shadow-lg);
+  }
+  @media (min-width: 560px) { .hero-visual { padding: 13px; border-radius: 28px; } }
+
+  .gallery-main {
+    position: relative;
+    margin: 0;
+    height: 400px;
+    border-radius: 18px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #33241A;
+  }
+  @media (min-width: 560px) { .gallery-main { height: 460px; } }
+  @media (min-width: 940px) { .gallery-main { height: 500px; } }
+
+  .gallery-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+    opacity: 0;
+    transform: scale(1.02);
+    transition: opacity .55s ease, transform 1.4s ease;
+    z-index: 0;
+  }
+  .gallery-photo.pos-top { object-position: 50% 22%; }
+  .gallery-photo.is-active { opacity: 1; transform: none; z-index: 1; }
+
+  .gallery-main::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(16, 11, 7, .58) 0%, rgba(16, 11, 7, .06) 46%, rgba(16, 11, 7, 0) 68%);
+  }
+
+  .gallery-tag {
+    position: absolute;
+    top: 12px; left: 12px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(250, 248, 245, .9);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--sand-200);
+    font-family: var(--font-eng);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    color: var(--sage-700);
+    box-shadow: var(--shadow-xs);
+  }
+  @media (min-width: 560px) { .gallery-tag { top: 14px; left: 14px; font-size: .66rem; } }
+
+  .gallery-thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 9px;
+  }
+  @media (min-width: 560px) { .gallery-thumbs { gap: 9px; margin-top: 11px; } }
+  .gallery-thumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 6px 6px;
+    border: 1px solid var(--sand-200);
+    border-radius: 13px;
+    background: var(--sand-50);
+    color: var(--wood-700);
+    font-size: .67rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s, box-shadow .2s;
+  }
+  @media (min-width: 560px) { .gallery-thumb { padding: 7px 8px; gap: 8px; font-size: .73rem; border-radius: 14px; } }
+  .gallery-thumb img {
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--sand-300);
+  }
+  @media (min-width: 560px) { .gallery-thumb img { width: 40px; height: 40px; } }
+  .gallery-thumb span { display: block; min-width: 0; line-height: 1.28; word-break: normal; overflow-wrap: anywhere; }
+  .gallery-thumb:hover { border-color: var(--sand-300); background: #FFFFFF; }
+  .gallery-thumb.is-active {
+    border-color: var(--sage-600);
+    background: var(--sage-100);
+    color: var(--sage-700);
+    box-shadow: 0 0 0 2px rgba(85, 107, 91, .14);
+  }
+  .gallery-thumb.is-active img { border-color: var(--sage-500); }
+
+  .hero-note {
+    position: absolute;
+    left: 10px; right: 10px; bottom: 10px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: 16px;
+    background: rgba(250, 248, 245, .95);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--sand-200);
+    box-shadow: 0 16px 30px -22px rgba(0, 0, 0, .8);
+  }
+  @media (min-width: 560px) { .hero-note { left: 14px; right: 14px; bottom: 14px; padding: 15px 17px; border-radius: 18px; } }
+  .hero-note .eyebrow { font-size: 9px; letter-spacing: .2em; }
+  @media (min-width: 560px) { .hero-note .eyebrow { font-size: 10px; } }
+  .hero-note p + p { margin-top: 3px; }
+  .hero-note .title { font-family: var(--font-serif); font-size: .82rem; font-weight: 600; line-height: 1.4; color: var(--wood-900); }
+  @media (min-width: 560px) { .hero-note .title { font-size: .9rem; } }
+  .hero-note .ico-round {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--sage-100); color: var(--sage-700);
+    flex-shrink: 0;
+  }
+
+  /* ==================== 공통 섹션 ==================== */
+  .section { padding: 52px 0; }
+  @media (min-width: 560px) { .section { padding: 68px 0; } }
+  @media (min-width: 940px) { .section { padding: 88px 0; } }
+  section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+
+  .section-head { max-width: 580px; margin: 0 auto 34px; text-align: center; }
+  @media (min-width: 940px) { .section-head { margin-bottom: 46px; } }
+  .eyebrow {
+    font-family: var(--font-eng);
+    font-size: .73rem;
+    font-weight: 600;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--sage-600);
+  }
+  .section-head h2 {
+    margin-top: 8px;
+    font-family: var(--font-serif);
+    font-size: 1.36rem;
+    font-weight: 600;
+    line-height: 1.42;
+    letter-spacing: -.015em;
+    color: var(--wood-900);
+  }
+  @media (min-width: 520px) { .section-head h2 { font-size: 1.6rem; } }
+  @media (min-width: 940px) { .section-head h2 { font-size: 1.86rem; } }
+  .section-head .sub {
+    margin-top: 12px;
+    font-size: .91rem;
+    line-height: 1.78;
+    color: var(--wood-700);
+  }
+  @media (min-width: 560px) { .section-head .sub { font-size: .95rem; } }
+
+  /* ==================== 3. BRAND STORY ==================== */
+  .story { background: var(--sand-50); }
+  .values { display: grid; gap: 16px; }
+  @media (min-width: 560px) { .values { gap: 20px; } }
+  @media (min-width: 820px) { .values { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
+
+  .value-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border: 1px solid var(--sand-200);
+    border-radius: 22px;
+    padding: 24px 22px;
+    box-shadow: var(--shadow-xs);
+    transition: box-shadow .25s, transform .25s;
+  }
+  @media (min-width: 560px) { .value-card { padding: 28px 26px; } }
+  .value-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+  .value-mark {
+    width: 58px; height: 58px;
+    border-radius: 17px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--sand-100);
+    color: var(--wood-800);
+    margin-bottom: 20px;
+  }
+  .value-mark.is-sage { background: var(--sage-100); color: var(--sage-700); }
+  .value-portrait {
+    width: 58px; height: 58px;
+    border-radius: 17px;
+    object-fit: cover;
+    object-position: 40% 26%;
+    margin-bottom: 20px;
+    border: 1px solid var(--sand-300);
+    box-shadow: 0 8px 18px -12px rgba(46, 32, 22, .8), inset 0 0 0 1px rgba(255, 255, 255, .5);
+    background: var(--sand-200);
+  }
+  .value-portrait.is-shelf { object-position: 50% 26%; }
+  .value-portrait.is-room { object-position: 50% 58%; }
+  .value-no {
+    display: block;
+    font-family: var(--font-eng);
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--sage-600);
+  }
+  .value-card h3 {
+    margin: 7px 0 10px;
+    font-family: var(--font-serif);
+    font-size: 1.13rem;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -.01em;
+    color: var(--wood-900);
+  }
+  @media (min-width: 560px) { .value-card h3 { font-size: 1.19rem; } }
+  .value-card p.body { font-size: .9rem; line-height: 1.78; color: var(--wood-700); }
+  @media (min-width: 560px) { .value-card p.body { font-size: .93rem; } }
+  .value-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-soft);
+    font-size: .76rem;
+    font-weight: 600;
+    color: var(--wood-700);
+  }
+  .value-foot .ic { color: var(--sage-600); }
+
+  /* ==================== 4. PROGRAMS ==================== */
+  .programs { background: var(--sand-100); border-top: 1px solid var(--sand-200); border-bottom: 1px solid var(--sand-200); }
+  .programs .container { max-width: 1000px; }
+  .prog-grid { display: grid; gap: 16px; }
+  @media (min-width: 560px) { .prog-grid { gap: 20px; } }
+  @media (min-width: 760px) { .prog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } }
+
+  .prog-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border: 1px solid var(--sand-200);
+    border-radius: 22px;
+    padding: 22px 20px;
+    box-shadow: var(--shadow-xs);
+    transition: border-color .25s, box-shadow .25s;
+  }
+  @media (min-width: 560px) { .prog-card { padding: 26px 26px 24px; } }
+  .prog-card:hover { border-color: rgba(109, 130, 115, .6); box-shadow: var(--shadow-sm); }
+  .prog-card.is-featured { border: 2px solid var(--sage-600); box-shadow: var(--shadow-md); padding: 21px 19px; }
+  @media (min-width: 560px) { .prog-card.is-featured { padding: 25px 25px 23px; } }
+
+  .ribbon {
+    position: absolute;
+    top: -13px; right: 18px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--sage-500) 0%, var(--sage-600) 100%);
+    color: #FFFFFF;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    white-space: nowrap;
+    box-shadow: 0 8px 16px -10px rgba(63, 82, 68, .9);
+  }
+
+  .prog-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .pill-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--sage-100);
+    color: var(--sage-700);
+    font-size: .7rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .is-featured .pill-time { background: var(--wood-900); color: var(--sand-50); }
+  .prog-kind {
+    font-family: var(--font-eng);
+    font-size: .6rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--wood-700);
+    text-align: right;
+  }
+  .is-featured .prog-kind { color: var(--sage-700); font-weight: 700; }
+  @media (min-width: 420px) {
+    .pill-time { font-size: .73rem; }
+    .prog-kind { font-size: .64rem; }
+  }
+
+  .prog-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.16rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -.01em;
+    color: var(--wood-900);
+  }
+  @media (min-width: 560px) { .prog-card h3 { font-size: 1.28rem; } }
+  .prog-card .desc { margin: 8px 0 20px; font-size: .9rem; line-height: 1.76; color: var(--wood-700); }
+  @media (min-width: 560px) { .prog-card .desc { font-size: .93rem; } }
+
+  .prog-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .cost-label { display: block; font-size: .7rem; line-height: 1.4; color: var(--wood-700); }
+  .is-featured .cost-label { color: var(--sage-700); font-weight: 600; }
+  .cost-value {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--font-eng);
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: .005em;
+    color: var(--wood-900);
+  }
+  @media (min-width: 560px) { .cost-value { font-size: 1.7rem; } }
+  .cost-value .unit {
+    font-family: var(--font-sans);
+    font-size: .52em;
+    font-weight: 500;
+    color: var(--wood-700);
+    margin-left: 2px;
+  }
+  .btn-prog {
+    flex-shrink: 0;
+    padding: 10px 13px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--sand-100);
+    color: var(--wood-900);
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .2s, color .2s, opacity .2s;
+  }
+  .btn-prog:hover { background: var(--wood-800); color: #FFFFFF; }
+  .is-featured .btn-prog {
+    background: linear-gradient(135deg, var(--wood-800) 0%, var(--wood-900) 100%);
+    color: var(--sand-50);
+    padding: 10px 15px;
+    box-shadow: 0 10px 20px -14px rgba(46, 32, 22, .9);
+  }
+  .is-featured .btn-prog:hover { opacity: .94; }
+
+  /* ==================== 5. RESERVATION ==================== */
+  .reservation { background: var(--sand-50); }
+  .reservation .container { max-width: 1000px; }
+  .res-card {
+    background: #FFFFFF;
+    border: 1px solid var(--sand-200);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  @media (min-width: 940px) {
+    .res-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-radius: 26px; }
+  }
+
+  .res-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 22px;
+    background: linear-gradient(150deg, var(--wood-800) 0%, var(--wood-900) 100%);
+    color: var(--sand-50);
+  }
+  @media (min-width: 560px) { .res-side { padding: 34px 30px; } }
+  @media (min-width: 940px) { .res-side { padding: 40px 34px; } }
+  .res-side .eyebrow { color: var(--sand-300); font-size: .66rem; letter-spacing: .25em; }
+  .res-side h2 {
+    margin-top: 12px;
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.42;
+    letter-spacing: -.01em;
+    color: #FFFFFF;
+  }
+  @media (min-width: 560px) { .res-side h2 { font-size: 1.6rem; } }
+  .res-side .side-text {
+    margin-top: 14px;
+    font-size: .875rem;
+    line-height: 1.8;
+    color: var(--sand-200);
+  }
+  .res-side .side-text strong { color: #FFFFFF; font-weight: 600; }
+
+  .side-info { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .16); display: grid; gap: 13px; }
+  .side-info-row { display: flex; align-items: flex-start; gap: 11px; }
+  .side-info-row .ic { color: var(--sand-300); margin-top: 2px; }
+  .side-info-row .t { font-size: .8rem; font-weight: 600; color: #FFFFFF; line-height: 1.4; }
+  .side-info-row .s { margin-top: 2px; font-size: .74rem; line-height: 1.5; color: var(--sand-200); }
+
+  .side-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-top: 26px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .12);
+    font-size: .74rem;
+    line-height: 1.65;
+    color: var(--sand-200);
+  }
+  .side-note .ic { color: var(--sand-300); margin-top: 2px; }
+
+  .res-form { padding: 26px 22px 28px; }
+  @media (min-width: 560px) { .res-form { padding: 32px 30px; } }
+  @media (min-width: 940px) { .res-form { padding: 40px 34px; } }
+
+  .field { margin-bottom: 15px; }
+  .field:last-of-type { margin-bottom: 0; }
+  .field > label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: -.005em;
+    color: var(--wood-900);
+  }
+  .field .req { color: var(--sage-600); }
+
+  .control { position: relative; }
+  .control input,
+  .control select,
+  .control textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--sand-300);
+    border-radius: 13px;
+    background: var(--sand-50);
+    color: var(--wood-900);
+    font-size: .9rem;
+    line-height: 1.5;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+  }
+  .control input::placeholder, .control textarea::placeholder { color: rgba(92, 70, 54, .5); }
+  .control input:focus,
+  .control select:focus,
+  .control textarea:focus {
+    outline: none;
+    border-color: var(--sage-600);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(85, 107, 91, .13);
+  }
+  .control select { padding-right: 40px; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .control select:invalid { color: rgba(92, 70, 54, .55); }
+  .control .chev {
+    position: absolute;
+    top: 0; right: 14px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    color: var(--wood-700);
+    pointer-events: none;
+  }
+  .control textarea { min-height: 78px; resize: none; }
+  .control input[type="date"] { min-height: 51px; }
+  .control.is-flash input,
+  .control.is-flash select,
+  .control.is-flash textarea { border-color: var(--sage-600); box-shadow: 0 0 0 3px rgba(85, 107, 91, .18); }
+
+  .field-row { display: grid; gap: 15px; }
+  @media (min-width: 520px) { .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+  .field-row .field { margin-bottom: 15px; }
+
+  .btn-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    margin-top: 20px;
+    padding: 17px 16px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--sage-500) 0%, var(--sage-600) 100%);
+    color: #FFFFFF;
+    font-size: .93rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    cursor: pointer;
+    box-shadow: 0 16px 30px -20px rgba(63, 82, 68, .95);
+    transition: opacity .2s, transform .2s;
+  }
+  .btn-submit:hover { opacity: .95; }
+  .btn-submit:active { transform: translateY(1px); }
+
+  /* ==================== 6. LOCATION ==================== */
+  .location { background: var(--sand-100); border-top: 1px solid var(--sand-200); }
+  .location-grid { display: grid; gap: 30px; }
+  @media (min-width: 940px) { .location-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; align-items: center; } }
+
+  .loc-head h2 {
+    margin-top: 7px;
+    font-family: var(--font-serif);
+    font-size: 1.36rem;
+    font-weight: 600;
+    line-height: 1.42;
+    letter-spacing: -.015em;
+    color: var(--wood-900);
+  }
+  @media (min-width: 520px) { .loc-head h2 { font-size: 1.6rem; } }
+  @media (min-width: 940px) { .loc-head h2 { font-size: 1.78rem; } }
+
+  .loc-list { display: grid; gap: 12px; margin-top: 22px; }
+  .loc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 18px 16px;
+    background: #FFFFFF;
+    border: 1px solid var(--sand-200);
+    border-radius: 18px;
+  }
+  .loc-item .mark {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--sand-100);
+    color: var(--wood-800);
+    flex-shrink: 0;
+  }
+  .loc-item .mark.is-sage { background: var(--sage-100); color: var(--sage-700); }
+  .loc-item .k {
+    font-family: var(--font-eng);
+    font-size: .61rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--sage-700);
+  }
+  .loc-item .v {
+    margin-top: 3px;
+    font-size: .9rem;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--wood-900);
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .loc-item .d { margin-top: 5px; font-size: .78rem; line-height: 1.65; color: var(--wood-700); }
+
+  .btn-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 9px;
+    background: var(--sand-100);
+    color: var(--wood-700);
+    font-size: .73rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .btn-copy:hover { background: var(--sand-200); color: var(--sage-700); }
+
+  .btn-ig {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--sage-500) 0%, var(--sage-600) 100%);
+    color: #FFFFFF;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: -.005em;
+    text-decoration: none;
+    box-shadow: 0 10px 20px -14px rgba(63, 82, 68, .9);
+    transition: opacity .2s, transform .2s;
+  }
+  .btn-ig:hover { opacity: .94; }
+  .btn-ig:active { transform: translateY(1px); }
+  .btn-ig .ic { color: #FFFFFF; }
+
+  /* --- 지도 감성 카드 --- */
+  .map-card {
+    padding: 13px;
+    background: #FFFFFF;
+    border: 1px solid var(--sand-200);
+    border-radius: 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .map-face {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 340px;
+    padding: 20px;
+    border-radius: 16px;
+    background-color: #EFE8DC;
+    background-image:
+      radial-gradient(rgba(85, 107, 91, .55) 1px, transparent 1px),
+      radial-gradient(rgba(85, 107, 91, .3) 1px, #EFE8DC 1px);
+    background-size: 28px 28px;
+    background-position: 0 0, 14px 14px;
+  }
+  @media (min-width: 560px) { .map-face { height: 400px; padding: 22px; } }
+  .map-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .map-tag {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .96);
+    border: 1px solid var(--sand-200);
+    color: var(--wood-900);
+    font-family: var(--font-eng);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .055em;
+    white-space: nowrap;
+    box-shadow: var(--shadow-xs);
+  }
+  .map-tag.is-sage {
+    background: var(--sage-700);
+    border-color: var(--sage-700);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: .68rem;
+    letter-spacing: .01em;
+  }
+  .map-pin {
+    width: 100%;
+    max-width: 274px;
+    margin: auto;
+    padding: 22px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .96);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--sand-300);
+    box-shadow: 0 24px 44px -28px rgba(46, 32, 22, .9);
+    text-align: center;
+  }
+  .map-pin .pin-mark {
+    width: 44px; height: 44px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--wood-800) 0%, var(--wood-900) 100%);
+    color: var(--sand-50);
+    box-shadow: 0 10px 20px -12px rgba(46, 32, 22, .9);
+  }
+  .map-pin .pin-name { font-family: var(--font-eng); font-size: 1.24rem; font-weight: 600; letter-spacing: .01em; color: var(--wood-900); }
+  .map-pin .pin-sub { margin-top: 2px; font-size: .68rem; font-weight: 600; color: var(--sage-700); }
+  .map-pin .rule { margin: 12px 0; height: 1px; background: var(--sand-200); }
+  .map-pin .pin-addr { font-size: .76rem; line-height: 1.7; color: var(--wood-800); }
+  .map-pin .pin-addr strong { font-weight: 700; }
+
+  .map-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .map-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 13px 6px;
+    border-radius: 12px;
+    font-size: .72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: var(--shadow-xs);
+    transition: opacity .2s;
+  }
+  .map-link:hover { opacity: .92; }
+  .map-link.naver { background: #03C75A; color: #FFFFFF; }
+  .map-link.kakao { background: #FEE500; color: #191919; }
+
+  /* ==================== 7. FOOTER ==================== */
+  .site-footer {
+    padding: 44px 0 calc(30px + env(safe-area-inset-bottom));
+    background: linear-gradient(150deg, var(--wood-800) 0%, var(--wood-900) 100%);
+    color: var(--sand-200);
+    font-size: .8rem;
+  }
+  @media (min-width: 560px) { .site-footer { padding: 52px 0 calc(34px + env(safe-area-inset-bottom)); font-size: .84rem; } }
+  .foot-top {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid rgba(255, 255, 255, .16);
+  }
+  @media (min-width: 760px) { .foot-top { flex-direction: row; align-items: center; justify-content: space-between; gap: 30px; } }
+  .foot-brand-name { font-family: var(--font-eng); font-size: 1.6rem; font-weight: 600; letter-spacing: .015em; color: #FFFFFF; line-height: 1.1; }
+  @media (min-width: 560px) { .foot-brand-name { font-size: 1.9rem; } }
+  .foot-brand-sub { margin-top: 5px; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--sand-300); }
+  .foot-meta { display: grid; gap: 5px; font-size: .76rem; line-height: 1.7; color: var(--sand-200); }
+  @media (min-width: 760px) { .foot-meta { text-align: right; justify-items: end; } }
+  .foot-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-top: 20px;
+    font-size: .72rem;
+    color: var(--sand-300);
+  }
+  @media (min-width: 560px) { .foot-bottom { flex-direction: row; justify-content: space-between; } }
+  .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+  .foot-links a { text-decoration: none; color: var(--sand-300); transition: color .2s; }
+  .foot-links a:hover { color: #FFFFFF; }
+
+  .foot-aside { display: grid; gap: 14px; justify-items: start; }
+  @media (min-width: 760px) { .foot-aside { justify-items: end; } }
+  .foot-ig {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px 7px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .2);
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: background .2s, border-color .2s;
+  }
+  .foot-ig:hover { background: rgba(255, 255, 255, .13); border-color: rgba(255, 255, 255, .34); }
+  .foot-ig-mark {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--sage-500);
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .foot-ig-text { display: grid; line-height: 1.22; text-align: left; }
+  .foot-ig-k {
+    font-family: var(--font-eng);
+    font-size: .56rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--sand-300);
+  }
+  .foot-ig-v { font-size: .8rem; font-weight: 700; letter-spacing: .01em; color: #FFFFFF; }
+  .foot-ig > .ic { color: var(--sand-300); }
+
+  /* ==================== 확인 모달 ==================== */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(46, 32, 22, .72);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+  .modal.is-open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-width: 402px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 26px 22px;
+    border-radius: 26px;
+    background: #FFFFFF;
+    border: 1px solid var(--sand-200);
+    box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .75);
+    text-align: center;
+    animation: modalIn .26s cubic-bezier(.2, .9, .3, 1) both;
+  }
+  @media (min-width: 560px) { .modal-card { padding: 32px 28px; } }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(14px) scale(.97); }
+    to { opacity: 1; transform: none; }
+  }
+  .modal-check {
+    width: 62px; height: 62px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--sage-100);
+    color: var(--sage-700);
+  }
+  .modal-card .eyebrow { font-size: .64rem; letter-spacing: .2em; }
+  .modal-card h3 {
+    margin-top: 6px;
+    font-family: var(--font-serif);
+    font-size: 1.16rem;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -.01em;
+    color: var(--wood-900);
+  }
+  @media (min-width: 560px) { .modal-card h3 { font-size: 1.26rem; } }
+  #reservation-summary {
+    display: grid;
+    gap: 7px;
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 15px;
+    background: var(--sand-50);
+    border: 1px solid var(--sand-200);
+    text-align: left;
+  }
+  .sum-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; font-size: .78rem; line-height: 1.55; }
+  .sum-row .k { color: var(--wood-700); flex-shrink: 0; }
+  .sum-row .v { font-weight: 700; text-align: right; color: var(--wood-900); word-break: break-all; }
+  .sum-row .v.is-sage { color: var(--sage-700); }
+  .sum-memo { display: block; padding-top: 8px; border-top: 1px solid var(--sand-200); }
+  .sum-memo .k { display: block; margin-bottom: 3px; }
+  .sum-memo .v { display: block; font-weight: 500; text-align: left; }
+  .modal-note { margin-top: 16px; font-size: .76rem; line-height: 1.75; color: var(--wood-700); }
+  .modal-note strong { color: var(--wood-900); font-weight: 700; }
+  .btn-modal-ok {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--wood-800) 0%, var(--wood-900) 100%);
+    color: var(--sand-50);
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 14px 26px -18px rgba(46, 32, 22, .95);
+    transition: opacity .2s;
+  }
+  .btn-modal-ok:hover { opacity: .95; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+<a id="top"></a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.4" y="5.2" width="17.2" height="15.4" rx="3.2"/><path d="M3.4 10.2h17.2M8.2 3.2v3.6M15.8 3.2v3.6"/><path d="M9 14.6l2.05 2.1 4-4.2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7.2h16M4 12h16M4 16.8h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.8 12h13.4M13 6.5l5.5 5.5L13 17.5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 20.4c-3.6-.6-6.4-3-7.4-6.3 2.6-1.4 5.6-1.2 8 .6"/><path d="M12 20.4c3.6-.6 6.4-3 7.4-6.3-2.6-1.4-5.6-1.2-8 .6"/><path d="M12 20.4c-1.3-2.6-1.7-5.6-.9-8.5 1.5-.9 3.4-1.1 5.1-.5-.1 3.3-1.8 6.2-4.2 9z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.4c3.3 3.7 5.5 6.7 5.5 9.5a5.5 5.5 0 0 1-11 0c0-2.8 2.2-5.8 5.5-9.5z"/><path d="M9.6 13.6a2.6 2.6 0 0 0 2.6 2.6"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3.4 6.6 11.1h3L5.5 17.6h13l-4.1-6.5h3L12 3.4z"/><path d="M12 17.6v3.1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 1.9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.3 4.3L19 7.2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6.6 9.6 12 15l5.4-5.4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-parking" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4.4"/><path d="M9.6 17V7.4h3.1a3.3 3.3 0 0 1 0 6.6H9.6"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M6.4 20.8V4.6A1.6 1.6 0 0 1 8 3h8v17.8"/><path d="M3.6 20.8h16.8"/><path d="M13.4 12.2h.02"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.2" y="8.2" width="11.4" height="11.4" rx="2.6"/><path d="M15.4 5.6A2.2 2.2 0 0 0 13.2 3.4H6a2.2 2.2 0 0 0-2.2 2.2v7.2c0 1.1.8 2 1.8 2.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19 5.6v6.1c0 4.1-3 7.6-7 9.1-4-1.5-7-5-7-9.1V5.6L12 3.2z"/><path d="M12 11.4v3.2"/><path d="M12 8.6h.02"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11.2v5.4"/><path d="M12 7.8h.02"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.6 4h6.4v6.4"/><path d="M20 4l-8.6 8.6"/><path d="M18 14.2v5.2a1.6 1.6 0 0 1-1.6 1.6H5.4a1.6 1.6 0 0 1-1.6-1.6V8.6A1.6 1.6 0 0 1 5.4 7h5.2"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5"/><circle cx="12" cy="12" r="4.1"/><path d="M17.1 6.9h.02"/></symbol>
+  </defs>
+</svg>
+
+<!-- ==================== 1. HEADER & NAVIGATION ==================== -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Skin, body_CD — 맨 위로">
+      <span class="brand-name">Skin, body_CD</span>
+      <span class="brand-sub">Cheongdam Private Aesthetic</span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#story">브랜드 스토리</a>
+      <a href="#programs">케어 프로그램</a>
+      <a href="#reservation">1:1 예약 신청</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn-reserve" href="#reservation">
+        <svg class="ic ic--15" aria-hidden="true"><use href="#i-cal"></use></svg>
+        <span>프라이빗 예약</span>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="ic ic--22" aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <a href="#story">브랜드 스토리</a>
+      <a href="#programs">케어 프로그램</a>
+      <a href="#reservation">1:1 예약 신청</a>
+      <a href="#location">오시는 길</a>
+      <a class="mobile-cta" href="#reservation">1:1 프라이빗 예약 신청하기</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== 2. HERO ==================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <span class="glow glow-a" aria-hidden="true"></span>
+    <span class="glow glow-b" aria-hidden="true"></span>
+
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="badge"><span class="dot" aria-hidden="true"></span><span>청담동 100% 사전 예약제 1:1 프라이빗 살롱</span></p>
+
+          <h1 id="hero-title">
+            40년 장인의 손길,<br>
+            편백나무 숲속에서 만나는<br>
+            <span class="accent">온전한 휴식과 피부의 변화</span>
+          </h1>
+
+          <p class="hero-lead">
+            오직 한 분만을 위해 비워둔 프라이빗 편백나무 룸에서 프랑스 해양 코스메틱 <strong>‘피토메르(PHYTOMER)’</strong>의 깊은 에너지를 경험하세요. 40년 경력 원장의 섬세한 수기 테크닉이 지친 몸과 피부에 본연의 빛을 되돌려 드립니다.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-dark" href="#reservation">
+              <span>1:1 맞춤 케어 예약하기</span>
+              <svg class="ic ic--13" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+            <a class="btn btn-light" href="#programs"><span>프로그램 및 가격 안내</span></a>
+          </div>
+
+          <div class="metrics">
+            <div>
+              <p class="metric-num">40 Years</p>
+              <p class="metric-cap">에스테틱 원장 직강</p>
+            </div>
+            <div>
+              <p class="metric-num is-sage">PHYTOMER</p>
+              <p class="metric-cap">프랑스 정품 테라피</p>
+            </div>
+            <div>
+              <p class="metric-num">Hinoki</p>
+              <p class="metric-cap">편백 원목 프라이빗룸</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="gallery" data-gallery>
+            <figure class="gallery-main">
+              <img class="gallery-photo is-active" src="hinoki_room.jpg" alt="편백나무 원목 1인 관리실 전경 — 관리 베드와 편백나무 벽면" width="900" height="1200" data-eyebrow="Signature Healing Space" data-title="피톤치드 가득한 편백나무 원목 1인실">
+              <img class="gallery-photo pos-top" src="phytomer_shelf.jpg" alt="피토메르 정품 제품 선반과 벽면의 미용사면허증·프로그램 액자" width="900" height="1200" data-eyebrow="PHYTOMER · Licensed" data-title="프랑스 정품 피토메르와 미용사 면허·프로그램">
+              <img class="gallery-photo" src="counseling_room.jpg" alt="편백나무 원목 1:1 상담 공간 — 책상과 의자" width="900" height="1200" data-eyebrow="Private Consultation" data-title="편백나무 원목 1:1 상담 공간">
+
+              <span class="gallery-tag" id="gallery-index" aria-hidden="true">01 / 03</span>
+
+              <figcaption class="hero-note">
+                <div>
+                  <p class="eyebrow" id="gallery-eyebrow">Signature Healing Space</p>
+                  <p class="title" id="gallery-title" aria-live="polite">피톤치드 가득한 편백나무 원목 1인실</p>
+                </div>
+                <span class="ico-round" aria-hidden="true">
+                  <svg class="ic ic--20"><use href="#i-leaf"></use></svg>
+                </span>
+              </figcaption>
+            </figure>
+
+            <div class="gallery-thumbs" role="group" aria-label="공간 사진 고르기">
+              <button class="gallery-thumb is-active" type="button" data-gallery-index="0" aria-pressed="true">
+                <img src="hinoki_room.jpg" alt="" width="900" height="1200">
+                <span>1인 관리실</span>
+              </button>
+              <button class="gallery-thumb" type="button" data-gallery-index="1" aria-pressed="false">
+                <img src="phytomer_shelf.jpg" alt="" width="900" height="1200">
+                <span>피토메르·자격증</span>
+              </button>
+              <button class="gallery-thumb" type="button" data-gallery-index="2" aria-pressed="false">
+                <img src="counseling_room.jpg" alt="" width="900" height="1200">
+                <span>1:1 상담실</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. BRAND STORY ==================== -->
+  <section class="section story" id="story" aria-labelledby="story-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Brand Philosophy</p>
+        <h2 id="story-title">Skin, body_CD만의 세 가지 약속</h2>
+        <p class="sub">빠르게 유행을 쫓기보다, 40년 동안 지켜온 정직한 손길과 자연의 치유력으로 고객 한 분 한 분의 가장 아름다운 컨디션을 찾아드립니다.</p>
+      </div>
+
+      <div class="values">
+        <article class="value-card">
+          <div>
+            <img class="value-portrait" src="profile.jpg" alt="40년 경력의 Skin, body_CD 원장" width="58" height="58">
+            <span class="value-no">01 / Master Touch</span>
+            <h3>40년 경력 원장의 1:1 맞춤 관리</h3>
+            <p class="body">피부 결, 근육의 뭉침, 순환 상태는 사람마다 모두 다릅니다. 40년 임상 노하우를 지닌 원장이 당일 컨디션을 세밀하게 진단하여 오직 당신만을 위한 1:1 수기 테라피를 진행합니다.</p>
+          </div>
+          <p class="value-foot"><svg class="ic ic--13" aria-hidden="true"><use href="#i-check"></use></svg>동시간대 1인 프라이빗 전담 케어</p>
+        </article>
+
+        <article class="value-card">
+          <div>
+            <img class="value-portrait is-shelf" src="phytomer_shelf.jpg" alt="피토메르 정품 제품 선반과 벽면의 미용사면허증·프로그램 액자" width="58" height="58">
+            <span class="value-no">02 / Phytomer</span>
+            <h3>프랑스 해양 코스메틱 ‘피토메르’</h3>
+            <p class="body">청정 브르타뉴 해안의 미네랄과 해양 활성 성분을 담은 세계적인 에스테틱 브랜드 <strong>피토메르(PHYTOMER)</strong> 정품만을 사용하여, 피부 깊숙한 곳부터 차오르는 수분과 탄력을 선사합니다.</p>
+          </div>
+          <p class="value-foot"><svg class="ic ic--13" aria-hidden="true"><use href="#i-check"></use></svg>프랑스 정품 에스테틱 라인 사용</p>
+        </article>
+
+        <article class="value-card">
+          <div>
+            <img class="value-portrait is-room" src="counseling_room.jpg" alt="편백나무 원목 1:1 상담 공간 — 책상과 의자" width="58" height="58">
+            <span class="value-no">03 / Hinoki Room</span>
+            <h3>피톤치드 편백나무 원목 공간</h3>
+            <p class="body">천연 편백나무 원목으로 마감된 아늑한 프라이빗 룸에서 은은한 피톤치드 향과 함께 도심 속 완벽한 쉼을 누리세요. 관리가 진행되는 동안 외부의 방해 없이 온전한 힐링이 이어집니다.</p>
+          </div>
+          <p class="value-foot"><svg class="ic ic--13" aria-hidden="true"><use href="#i-check"></use></svg>쾌적한 공기 정화 및 아로마 테라피</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. PROGRAM & PRICE ==================== -->
+  <section class="section programs" id="programs" aria-labelledby="programs-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Care Program &amp; Price</p>
+        <h2 id="programs-title">시그니처 프로그램 안내</h2>
+        <p class="sub">모든 프로그램은 40년 경력 원장의 1:1 사전 피부·체형 진단 후 맞춤 진행됩니다.</p>
+      </div>
+
+      <div class="prog-grid">
+        <article class="prog-card">
+          <div>
+            <div class="prog-top">
+              <span class="pill-time"><svg class="ic ic--13" aria-hidden="true"><use href="#i-clock"></use></svg>1시간 (60 min)</span>
+              <span class="prog-kind">Facial Care</span>
+            </div>
+            <h3>스킨 케어</h3>
+            <p class="desc">피토메르 맞춤 수분·진정·탄력 집중 관리. 건조하고 예민해진 피부에 해양 미네랄 영양을 채우고 얼굴 윤곽과 피부결을 매끄럽게 정돈합니다.</p>
+          </div>
+          <div class="prog-foot">
+            <div>
+              <span class="cost-label">1회 관리 비용</span>
+              <span class="cost-value">100,000<span class="unit">원</span></span>
+            </div>
+            <button class="btn-prog" type="button" data-program="스킨 케어 (1시간 / 100,000원)">이 프로그램 예약</button>
+          </div>
+        </article>
+
+        <article class="prog-card">
+          <div>
+            <div class="prog-top">
+              <span class="pill-time"><svg class="ic ic--13" aria-hidden="true"><use href="#i-clock"></use></svg>1시간 (60 min)</span>
+              <span class="prog-kind">Body Therapy</span>
+            </div>
+            <h3>바디 케어</h3>
+            <p class="desc">전신 순환 및 릴랙싱 아로마 테라피. 편백나무 공간에서 천연 아로마 오일과 부드럽고 깊은 수기 테크닉으로 정체된 림프 순환을 돕고 피로를 해소합니다.</p>
+          </div>
+          <div class="prog-foot">
+            <div>
+              <span class="cost-label">1회 관리 비용</span>
+              <span class="cost-value">150,000<span class="unit">원</span></span>
+            </div>
+            <button class="btn-prog" type="button" data-program="바디 케어 (1시간 / 150,000원)">이 프로그램 예약</button>
+          </div>
+        </article>
+
+        <article class="prog-card is-featured">
+          <span class="ribbon">원장 추천 SIGNATURE</span>
+          <div>
+            <div class="prog-top">
+              <span class="pill-time"><svg class="ic ic--13" aria-hidden="true"><use href="#i-clock"></use></svg>2시간 (120 min)</span>
+              <span class="prog-kind">Special Full Course</span>
+            </div>
+            <h3>스킨 + 바디 스페셜</h3>
+            <p class="desc">원장 추천 시그니처 풀코스 케어. 전신 아로마 바디 순환 케어와 피토메르 프리미엄 페이셜 집중 관리를 결합하여 머리부터 발끝까지 최상의 컨디션을 완성합니다.</p>
+          </div>
+          <div class="prog-foot">
+            <div>
+              <span class="cost-label">스페셜 풀코스 혜택가</span>
+              <span class="cost-value">200,000<span class="unit">원</span></span>
+            </div>
+            <button class="btn-prog" type="button" data-program="스킨 + 바디 스페셜 (2시간 / 200,000원)">스페셜 예약</button>
+          </div>
+        </article>
+
+        <article class="prog-card">
+          <div>
+            <div class="prog-top">
+              <span class="pill-time"><svg class="ic ic--13" aria-hidden="true"><use href="#i-clock"></use></svg>1시간 (60 min)</span>
+              <span class="prog-kind">Deep Tissue Care</span>
+            </div>
+            <h3>근육 심부 마사지</h3>
+            <p class="desc">뭉친 근육 이완 및 체형 밸런스 집중 케어. 목·어깨·등과 같이 깊게 경직된 속근육을 40년 경력의 정교한 압으로 풀어주어 무너진 바디 밸런스를 바로잡습니다.</p>
+          </div>
+          <div class="prog-foot">
+            <div>
+              <span class="cost-label">1회 관리 비용</span>
+              <span class="cost-value">100,000<span class="unit">원</span></span>
+            </div>
+            <button class="btn-prog" type="button" data-program="근육 심부 마사지 (1시간 / 100,000원)">이 프로그램 예약</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 1:1 RESERVATION ==================== -->
+  <section class="section reservation" id="reservation" aria-labelledby="reservation-title">
+    <div class="container">
+      <div class="res-card">
+        <div class="res-side">
+          <div>
+            <p class="eyebrow">Private Reservation</p>
+            <h2 id="reservation-title">1:1 프라이빗<br>예약 상담 신청</h2>
+            <p class="side-text">Skin, body_CD는 고객님 한 분만을 위한 온전한 휴식과 세심한 케어를 위해 <strong>100% 사전 예약제</strong>로 운영됩니다. 원하시는 프로그램과 일정을 남겨주시면 확인 후 신속히 안내해 드리겠습니다.</p>
+
+            <div class="side-info">
+              <div class="side-info-row">
+                <svg class="ic ic--16" aria-hidden="true"><use href="#i-clock"></use></svg>
+                <div>
+                  <p class="t">운영 시간 안내</p>
+                  <p class="s">10:00 AM – 09:00 PM (사전 예약제 운영)</p>
+                </div>
+              </div>
+              <div class="side-info-row">
+                <svg class="ic ic--16" aria-hidden="true"><use href="#i-shield"></use></svg>
+                <div>
+                  <p class="t">1인 프라이빗 룸 보장</p>
+                  <p class="s">편백나무 룸에서 원장 1:1 전담 관리</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="side-note">
+            <svg class="ic ic--13" aria-hidden="true"><use href="#i-info"></use></svg>
+            <span>예약 신청 접수 후 원장 확인을 거쳐 확정 안내 문자를 발송해 드립니다.</span>
+          </p>
+        </div>
+
+        <form class="res-form" id="reservation-form" novalidate>
+          <div class="field">
+            <label for="program-select">희망 프로그램 선택 <span class="req">*</span></label>
+            <div class="control">
+              <select id="program-select" name="program" required>
+                <option value="" disabled selected>케어 프로그램을 선택해 주세요</option>
+                <option value="스킨 케어 (1시간 / 100,000원)">스킨 케어 (1시간 / 100,000원)</option>
+                <option value="바디 케어 (1시간 / 150,000원)">바디 케어 (1시간 / 150,000원)</option>
+                <option value="스킨 + 바디 스페셜 (2시간 / 200,000원)">★ 스킨 + 바디 스페셜 (2시간 / 200,000원)</option>
+                <option value="근육 심부 마사지 (1시간 / 100,000원)">근육 심부 마사지 (1시간 / 100,000원)</option>
+              </select>
+              <span class="chev" aria-hidden="true"><svg class="ic ic--13"><use href="#i-chevron"></use></svg></span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="res-date">희망 방문 날짜 <span class="req">*</span></label>
+              <div class="control">
+                <input type="date" id="res-date" name="date" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="res-time">희망 시간대 <span class="req">*</span></label>
+              <div class="control">
+                <select id="res-time" name="time" required>
+                  <option value="" disabled selected>시간 선택</option>
+                  <option value="10:00">오전 10:00</option>
+                  <option value="11:30">오전 11:30</option>
+                  <option value="13:30">오후 01:30</option>
+                  <option value="15:00">오후 03:00</option>
+                  <option value="16:30">오후 04:30</option>
+                  <option value="18:00">오후 06:00</option>
+                  <option value="19:30">오후 07:30</option>
+                </select>
+                <span class="chev" aria-hidden="true"><svg class="ic ic--13"><use href="#i-chevron"></use></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="client-name">성함 <span class="req">*</span></label>
+              <div class="control">
+                <input type="text" id="client-name" name="name" required placeholder="성함을 입력해 주세요" autocomplete="name">
+              </div>
+            </div>
+            <div class="field">
+              <label for="client-phone">연락처 <span class="req">*</span></label>
+              <div class="control">
+                <input type="tel" id="client-phone" name="phone" required placeholder="010-0000-0000" inputmode="tel" autocomplete="tel">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="client-memo">피부 고민 또는 요청사항 (선택)</label>
+            <div class="control">
+              <textarea id="client-memo" name="memo" rows="2" placeholder="예: 속건조 개선 희망, 어깨 뭉침 집중 케어 원함, 차량 방문 예정 등"></textarea>
+            </div>
+          </div>
+
+          <button class="btn-submit" type="submit">
+            <svg class="ic ic--16" aria-hidden="true"><use href="#i-cal"></use></svg>
+            <span>1:1 프라이빗 예약 신청하기</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. LOCATION ==================== -->
+  <section class="section location" id="location" aria-labelledby="location-title">
+    <div class="container">
+      <div class="location-grid">
+        <div>
+          <div class="loc-head">
+            <p class="eyebrow">Location &amp; Access</p>
+            <h2 id="location-title">오시는 길 및 이용 안내</h2>
+          </div>
+
+          <div class="loc-list">
+            <div class="loc-item">
+              <span class="mark" aria-hidden="true"><svg class="ic ic--20"><use href="#i-pin"></use></svg></span>
+              <div>
+                <p class="k">Address</p>
+                <p class="v" id="salon-address">서울 강남구 청담동 122-35 신원아침도시마인 3층 312호</p>
+                <button class="btn-copy" type="button" id="copy-address">
+                  <svg class="ic ic--13" aria-hidden="true"><use href="#i-copy"></use></svg>
+                  <span id="copy-btn-text" aria-live="polite">주소 복사하기</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="loc-item">
+              <span class="mark is-sage" aria-hidden="true"><svg class="ic ic--20"><use href="#i-parking"></use></svg></span>
+              <div>
+                <p class="k">Parking</p>
+                <p class="v">건물 내 주차장 완비 (방문 시 주차 지원)</p>
+                <p class="d">신원아침도시마인 건물 내 전용 주차장을 여유롭게 이용하실 수 있으며, 케어 시간 동안 주차 지원을 도와드립니다.</p>
+              </div>
+            </div>
+
+            <div class="loc-item">
+              <span class="mark" aria-hidden="true"><svg class="ic ic--20"><use href="#i-door"></use></svg></span>
+              <div>
+                <p class="k">Private Operation</p>
+                <p class="v">100% 사전 예약제 프라이빗 운영</p>
+                <p class="d">고객님 간의 동선이 겹치지 않도록 예약 시간 조율 후 단독 편백나무 룸에서 집중 케어를 진행합니다.</p>
+              </div>
+            </div>
+
+            <div class="loc-item">
+              <span class="mark is-sage" aria-hidden="true"><svg class="ic ic--20"><use href="#i-instagram"></use></svg></span>
+              <div>
+                <p class="k">INSTAGRAM</p>
+                <p class="v">@sknnbody.CD</p>
+                <a class="btn-ig" href="https://www.instagram.com/sknnbody.cd/" target="_blank" rel="noopener noreferrer">
+                  <svg class="ic ic--13" aria-hidden="true"><use href="#i-instagram"></use></svg>
+                  <span>인스타그램 바로가기</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div class="map-face">
+            <div class="map-top">
+              <span class="map-tag">CHEONGDAM-DONG, GANGNAM</span>
+              <span class="map-tag is-sage">3F · 312호</span>
+            </div>
+
+            <div class="map-pin">
+              <span class="pin-mark" aria-hidden="true"><svg class="ic ic--20"><use href="#i-leaf"></use></svg></span>
+              <p class="pin-name">Skin, body_CD</p>
+              <p class="pin-sub">Cheongdam Private Aesthetic</p>
+              <div class="rule" aria-hidden="true"></div>
+              <p class="pin-addr">서울 강남구 청담동 122-35<br><strong>신원아침도시마인 3층 312호</strong></p>
+            </div>
+
+            <div class="map-links">
+              <a class="map-link naver" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%B2%AD%EB%8B%B4%EB%8F%99%20122-35%20%EC%8B%A0%EC%9B%90%EC%95%84%EC%B9%A8%EB%8F%84%EC%8B%9C%EB%A7%88%EC%9D%B8" target="_blank" rel="noopener noreferrer">
+                <span>네이버 지도 보기</span>
+                <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+              </a>
+              <a class="map-link kakao" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%B2%AD%EB%8B%B4%EB%8F%99%20122-35%20%EC%8B%A0%EC%9B%90%EC%95%84%EC%B9%A8%EB%8F%84%EC%8B%9C%EB%A7%88%EC%9D%B8" target="_blank" rel="noopener noreferrer">
+                <span>카카오맵 보기</span>
+                <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== 7. FOOTER ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <div>
+        <p class="foot-brand-name">Skin, body_CD</p>
+        <p class="foot-brand-sub">Cheongdam Private Aesthetic</p>
+      </div>
+      <div class="foot-aside">
+        <div class="foot-meta">
+          <p>서울 강남구 청담동 122-35 신원아침도시마인 3층 312호</p>
+          <p>건물 내 주차장 완비 (주차 지원) · 100% 사전 예약제 프라이빗 운영</p>
+        </div>
+        <a class="foot-ig" href="https://www.instagram.com/sknnbody.cd/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 @sknnbody.CD (새 창에서 열기)">
+          <span class="foot-ig-mark" aria-hidden="true"><svg class="ic ic--16"><use href="#i-instagram"></use></svg></span>
+          <span class="foot-ig-text">
+            <span class="foot-ig-k">Instagram</span>
+            <span class="foot-ig-v">@sknnbody.CD</span>
+          </span>
+          <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+        </a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2026 Skin, body_CD. All Rights Reserved.</p>
+      <div class="foot-links">
+        <a href="#story">브랜드 스토리</a>
+        <a href="#programs">프로그램</a>
+        <a href="#reservation">예약 신청</a>
+        <a href="#location">오시는 길</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== 예약 확인 모달 ==================== -->
+<div class="modal" id="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-check" aria-hidden="true"><svg class="ic ic--28"><use href="#i-check"></use></svg></div>
+    <p class="eyebrow">Reservation Received</p>
+    <h3 id="modal-title">예약 상담 신청이 접수되었습니다</h3>
+
+    <div id="reservation-summary"></div>
+
+    <p class="modal-note">40년 경력 원장 확인 후 기재해주신 연락처로<br><strong>최종 예약 확정 안내</strong>를 드리겠습니다. 감사합니다.</p>
+
+    <button class="btn-modal-ok" type="button" id="modal-ok">확인</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var header = document.getElementById('site-header');
+  var menuBtn = document.getElementById('menu-btn');
+  var mobileMenu = document.getElementById('mobile-menu');
+  var form = document.getElementById('reservation-form');
+  var dateInput = document.getElementById('res-date');
+  var programSelect = document.getElementById('program-select');
+  var timeSelect = document.getElementById('res-time');
+  var modal = document.getElementById('confirmation-modal');
+  var modalOk = document.getElementById('modal-ok');
+  var summaryBox = document.getElementById('reservation-summary');
+  var lastFocus = null;
+
+  /* ---------- 헤더 그림자 ---------- */
+  function onScroll() {
+    header.classList.toggle('is-scrolled', (window.pageYOffset || document.documentElement.scrollTop) > 6);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- 모바일 메뉴 ---------- */
+  function setMenu(open) {
+    mobileMenu.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  }
+  menuBtn.addEventListener('click', function () {
+    setMenu(!mobileMenu.classList.contains('is-open'));
+  });
+  var menuLinks = mobileMenu.querySelectorAll('a');
+  for (var i = 0; i < menuLinks.length; i++) {
+    menuLinks[i].addEventListener('click', function () { setMenu(false); });
+  }
+  window.addEventListener('resize', function () {
+    if (window.innerWidth >= 940) setMenu(false);
+  });
+
+  /* ---------- 부드러운 이동 (고정 헤더 높이만큼 띄우기) ---------- */
+  function headerOffset() { return header.offsetHeight + 10; }
+
+  function scrollToId(id) {
+    if (!id) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    var target = document.getElementById(id);
+    if (!target) return;
+    var rect = target.getBoundingClientRect();
+    var y = rect.top + (window.pageYOffset || document.documentElement.scrollTop) - headerOffset();
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+
+  var anchors = document.querySelectorAll('a[href^="#"]');
+  for (var a = 0; a < anchors.length; a++) {
+    anchors[a].addEventListener('click', function (ev) {
+      var href = this.getAttribute('href');
+      if (!href || href === '#') return;
+      ev.preventDefault();
+      var id = href.slice(1);
+      if (id === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      scrollToId(id);
+      if (history.replaceState) {
+        try { history.replaceState(null, '', '#' + id); } catch (e) {}
+      }
+    });
+  }
+
+  /* ---------- 공간 사진 갤러리 (히어로 3장 전환) ---------- */
+  var gallery = document.querySelector('[data-gallery]');
+  if (gallery) {
+    var gPhotos = gallery.querySelectorAll('.gallery-photo');
+    var gThumbs = gallery.querySelectorAll('.gallery-thumb');
+    var gEyebrow = document.getElementById('gallery-eyebrow');
+    var gTitle = document.getElementById('gallery-title');
+    var gIndex = document.getElementById('gallery-index');
+
+    var showGallery = function (i) {
+      for (var k = 0; k < gPhotos.length; k++) {
+        var on = (k === i);
+        gPhotos[k].classList.toggle('is-active', on);
+        gThumbs[k].classList.toggle('is-active', on);
+        gThumbs[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      gEyebrow.textContent = gPhotos[i].getAttribute('data-eyebrow') || '';
+      gTitle.textContent = gPhotos[i].getAttribute('data-title') || '';
+      gIndex.textContent = ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + gPhotos.length).slice(-2);
+    };
+
+    for (var t = 0; t < gThumbs.length; t++) {
+      (function (idx) {
+        gThumbs[idx].addEventListener('click', function () { showGallery(idx); });
+      })(t);
+    }
+  }
+
+  /* ---------- 예약 날짜: 오늘부터 ---------- */
+  function todayISO() {
+    var d = new Date();
+    var local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+    return local.toISOString().slice(0, 10);
+  }
+  if (dateInput) dateInput.min = todayISO();
+
+  /* ---------- 프로그램 카드 → 폼 자동 선택 ---------- */
+  function flash(node) {
+    if (!node) return;
+    node.classList.add('is-flash');
+    setTimeout(function () { node.classList.remove('is-flash'); }, 1600);
+  }
+
+  var progButtons = document.querySelectorAll('[data-program]');
+  for (var p = 0; p < progButtons.length; p++) {
+    progButtons[p].addEventListener('click', function () {
+      var value = this.getAttribute('data-program');
+      if (programSelect) {
+        programSelect.value = value;
+        flash(programSelect.parentNode);
+      }
+      scrollToId('reservation');
+    });
+  }
+
+  /* ---------- 주소 복사 ---------- */
+  var copyBtn = document.getElementById('copy-address');
+  var copyText = document.getElementById('copy-btn-text');
+  var copyTimer = null;
+  var ADDRESS = '서울 강남구 청담동 122-35 신원아침도시마인 3층 312호';
+
+  function copyFeedback(message) {
+    if (!copyText) return;
+    copyText.textContent = message;
+    if (copyTimer) clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () { copyText.textContent = '주소 복사하기'; }, 2600);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  /* 복사가 막힌 화면에서는 주소를 직접 선택해 주어 길게 눌러 복사할 수 있게 합니다 */
+  function selectAddressText() {
+    var node = document.getElementById('salon-address');
+    if (!node) return;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      var sel = window.getSelection();
+      if (sel) { sel.removeAllRanges(); sel.addRange(range); }
+    } catch (e) {}
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      if (legacyCopy(ADDRESS)) {
+        copyFeedback('주소가 복사되었습니다');
+      } else {
+        selectAddressText();
+        copyFeedback('길게 눌러 복사해 주세요');
+      }
+    });
+  }
+
+  /* ---------- 요약 만들기 ---------- */
+  function row(label, value, sage) {
+    var wrap = document.createElement('div');
+    wrap.className = 'sum-row';
+    var k = document.createElement('span');
+    k.className = 'k';
+    k.textContent = label;
+    var v = document.createElement('span');
+    v.className = 'v' + (sage ? ' is-sage' : '');
+    v.textContent = value;
+    wrap.appendChild(k);
+    wrap.appendChild(v);
+    return wrap;
+  }
+
+  function prettyDate(value) {
+    if (!value) return '';
+    var parts = value.split('-');
+    if (parts.length !== 3) return value;
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var week = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return parts[0] + '년 ' + Number(parts[1]) + '월 ' + Number(parts[2]) + '일 (' + week + ')';
+  }
+
+  function timeLabel() {
+    if (!timeSelect || timeSelect.selectedIndex < 0) return '';
+    var opt = timeSelect.options[timeSelect.selectedIndex];
+    return opt && opt.value ? opt.textContent : '';
+  }
+
+  function renderSummary(data) {
+    summaryBox.innerHTML = '';
+    summaryBox.appendChild(row('성함 / 연락처', data.name + ' (' + data.phone + ')'));
+    summaryBox.appendChild(row('희망 일정', prettyDate(data.date) + ' ' + data.timeText));
+    summaryBox.appendChild(row('선택 프로그램', data.program, true));
+    if (data.memo) {
+      var memo = document.createElement('div');
+      memo.className = 'sum-row sum-memo';
+      var k = document.createElement('span');
+      k.className = 'k';
+      k.textContent = '요청사항';
+      var v = document.createElement('span');
+      v.className = 'v';
+      v.textContent = data.memo;
+      memo.appendChild(k);
+      memo.appendChild(v);
+      summaryBox.appendChild(memo);
+    }
+  }
+
+  /* ---------- 모달 ---------- */
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { modalOk.focus(); }, 60);
+  }
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  modalOk.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (ev) { if (ev.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (ev) {
+    if (!modal.classList.contains('is-open')) return;
+    if (ev.key === 'Escape') { closeModal(); return; }
+    if (ev.key === 'Tab') { ev.preventDefault(); modalOk.focus(); }
+  });
+
+  /* ---------- 제출 ---------- */
+  function fieldError(node) {
+    node.focus();
+    flash(node.parentNode);
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+
+    if (!programSelect.value) { fieldError(programSelect); return; }
+    if (!dateInput.value) { fieldError(dateInput); return; }
+    if (!timeSelect.value) { fieldError(timeSelect); return; }
+
+    var nameInput = document.getElementById('client-name');
+    var phoneInput = document.getElementById('client-phone');
+    if (!nameInput.value.trim()) { fieldError(nameInput); return; }
+    if (!phoneInput.value.trim()) { fieldError(phoneInput); return; }
+
+    var data = {
+      program: programSelect.value,
+      date: dateInput.value,
+      time: timeSelect.value,
+      timeText: timeLabel(),
+      name: nameInput.value.trim(),
+      phone: phoneInput.value.trim(),
+      memo: document.getElementById('client-memo').value.trim()
+    };
+
+    renderSummary(data);
+    openModal();
+
+    /* 신청 내용을 미니앱 저장값에 한 건씩 남겨 둡니다 */
+    try {
+      var ts = Date.now();
+      localStorage.setItem('sb_res_' + ts, JSON.stringify({
+        ts: ts, program: data.program, date: data.date, time: data.time,
+        name: data.name, phone: data.phone, memo: data.memo
+      }));
+    } catch (e) {}
+
+    form.reset();
+    if (dateInput) dateInput.min = todayISO();
+  });
+})();
+</script>
+</body>
+</html>
