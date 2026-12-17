@@ -236,7 +236,7 @@
     align-items: center;
     flex-shrink: 0;
     height: 36px;
-    padding: 0 26px 0 11px;
+    padding: 0 24px 0 9px;
     border: 1px solid rgba(92, 70, 54, .16);
     border-radius: 999px;
     background: rgba(244, 239, 230, .72);
@@ -311,6 +311,20 @@
 
   /* 제목 줄이 길어져도 헤더가 넘치지 않도록 */
   .brand-name, .brand-sub { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  /* 메뉴 이름은 한 줄로 유지하고, 언어 선택기가 들어갈 자리를 만듭니다 */
+  .nav a { white-space: nowrap; }
+  @media (min-width: 940px) {
+    .nav { gap: 18px; }
+    .header-actions { gap: 7px; }
+    .lang-pick { padding: 0 24px 0 10px; }
+    .lang-pick select { max-width: 100px; font-size: .8rem; }
+    .brand-name { font-size: 1.45rem; }
+    .brand-sub { font-size: 9px; letter-spacing: .15em; }
+  }
+  @media (min-width: 940px) and (max-width: 1209px) {
+    .nav a { font-size: .82rem; }
+    .btn-call-head { display: none; }
+  }
   /* 한국어가 아닐 때 숫자 단위·제목 자간 보정 */
   html:not([lang="ko"]) .cost-value .unit { margin-left: 5px; letter-spacing: .04em; }
   html:not([lang="ko"]) h1, html:not([lang="ko"]) h2 { letter-spacing: -.005em; }
