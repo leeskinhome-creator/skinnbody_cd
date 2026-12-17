@@ -229,6 +229,92 @@
   }
   .mobile-menu .mobile-cta:active { background: var(--wood-900); }
 
+  /* ==================== 1-B. LANGUAGE SWITCH (KR / EN / 中文 / 日本語 / VI) ==================== */
+  .lang-pick {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 36px;
+    padding: 0 26px 0 11px;
+    border: 1px solid rgba(92, 70, 54, .16);
+    border-radius: 999px;
+    background: rgba(244, 239, 230, .72);
+    transition: border-color .2s, background .2s;
+  }
+  .lang-pick:hover { border-color: rgba(92, 70, 54, .3); background: var(--sand-50); }
+  .lang-pick select {
+    -webkit-appearance: none;
+    appearance: none;
+    width: auto;
+    max-width: 104px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .005em;
+    color: var(--wood-900);
+    cursor: pointer;
+    outline: none;
+  }
+  .lang-pick .chev {
+    position: absolute;
+    top: 50%; right: 9px;
+    display: flex;
+    align-items: center;
+    transform: translateY(-50%);
+    color: var(--sage-600);
+    pointer-events: none;
+  }
+  @media (min-width: 560px) {
+    .lang-pick { height: 40px; padding: 0 30px 0 13px; }
+    .lang-pick select { height: 38px; font-size: .82rem; max-width: 128px; }
+  }
+  @media (max-width: 359px) {
+    .header-actions .lang-pick { display: none; }
+  }
+
+  .mobile-lang { margin: 0 0 8px; padding: 10px 14px 14px; border-bottom: 1px solid var(--line-soft); }
+  .mobile-lang-k {
+    display: block;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--sage-600);
+  }
+  .lang-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .lang-chip {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+    padding: 7px 12px;
+    border: 1px solid rgba(92, 70, 54, .16);
+    border-radius: 999px;
+    background: var(--sand-50);
+    font-family: var(--font-sans);
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--wood-800);
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .lang-chip[aria-pressed="true"] {
+    background: linear-gradient(135deg, var(--wood-800) 0%, var(--wood-900) 100%);
+    border-color: transparent;
+    color: var(--sand-50);
+  }
+
+  /* 제목 줄이 길어져도 헤더가 넘치지 않도록 */
+  .brand-name, .brand-sub { overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  /* 한국어가 아닐 때 숫자 단위·제목 자간 보정 */
+  html:not([lang="ko"]) .cost-value .unit { margin-left: 5px; letter-spacing: .04em; }
+  html:not([lang="ko"]) h1, html:not([lang="ko"]) h2 { letter-spacing: -.005em; }
+
   /* ==================== 2. HERO ==================== */
   .hero {
     position: relative;
@@ -1561,6 +1647,16 @@
     </nav>
 
     <div class="header-actions">
+      <div class="lang-pick">
+        <select id="lang-select" aria-label="Language" autocomplete="off">
+          <option value="ko">한국어</option>
+          <option value="en">English</option>
+          <option value="zh">简体中文</option>
+          <option value="ja">日本語</option>
+          <option value="vi">Tiếng Việt</option>
+        </select>
+        <span class="chev" aria-hidden="true"><svg class="ic ic--13"><use href="#i-chevron"></use></svg></span>
+      </div>
       <a class="btn-call-head" href="tel:010-5000-7937" aria-label="전화 예약 010-5000-7937">
         <svg class="ic ic--15" aria-hidden="true"><use href="#i-phone"></use></svg>
         <span>010-5000-7937</span>
@@ -1577,6 +1673,16 @@
 
   <div class="mobile-menu" id="mobile-menu">
     <div class="mobile-menu-inner">
+      <div class="mobile-lang">
+        <span class="mobile-lang-k">Language</span>
+        <div class="lang-chips" role="group" aria-label="Language">
+          <button class="lang-chip" type="button" data-lang="ko" aria-pressed="true">한국어</button>
+          <button class="lang-chip" type="button" data-lang="en" aria-pressed="false">English</button>
+          <button class="lang-chip" type="button" data-lang="zh" aria-pressed="false">简体中文</button>
+          <button class="lang-chip" type="button" data-lang="ja" aria-pressed="false">日本語</button>
+          <button class="lang-chip" type="button" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
+        </div>
+      </div>
       <a href="#story">브랜드 스토리</a>
       <a href="#programs">케어 프로그램</a>
       <a href="#reservation">1:1 예약 신청</a>
@@ -2160,6 +2266,1124 @@
   var RES_PHONE = '010-5000-7937';
   var lastFocus = null;
 
+  /* ================= 언어 전환 (한국어 / English / 中文 / 日本語 / Tiếng Việt) ================= */
+  var LANGS = ['ko', 'en', 'zh', 'ja', 'vi'];
+  var LANG_HTML = { ko: 'ko', en: 'en', zh: 'zh-CN', ja: 'ja', vi: 'vi' };
+  var LANG_KEY = 'sb_lang';
+  var lang = 'ko';
+
+  /* 화면에 있는 한국어 원문 → 각 언어. 페이지의 글자와 속성값을 그대로 열쇠로 씁니다 */
+  var TEXT = {
+  "브랜드 스토리": {
+    "en": "Brand Story",
+    "zh": "品牌故事",
+    "ja": "ブランドストーリー",
+    "vi": "Câu chuyện thương hiệu"
+  },
+  "케어 프로그램": {
+    "en": "Care Programs",
+    "zh": "护理项目",
+    "ja": "ケアプログラム",
+    "vi": "Liệu trình chăm sóc"
+  },
+  "1:1 예약 신청": {
+    "en": "1:1 Reservation",
+    "zh": "1:1 预约",
+    "ja": "1:1 ご予約",
+    "vi": "Đặt lịch 1:1"
+  },
+  "오시는 길": {
+    "en": "Location",
+    "zh": "交通指南",
+    "ja": "アクセス",
+    "vi": "Đường đến"
+  },
+  "프라이빗 예약": {
+    "en": "Private Booking",
+    "zh": "私享预约",
+    "ja": "プライベート予約",
+    "vi": "Đặt lịch riêng"
+  },
+  "010-5000-7937 전화 예약": {
+    "en": "010-5000-7937 · call to book",
+    "zh": "010-5000-7937 · 电话预约",
+    "ja": "010-5000-7937・電話予約",
+    "vi": "010-5000-7937 · gọi đặt lịch"
+  },
+  "카카오톡 오픈채팅 문의": {
+    "en": "KakaoTalk Open Chat",
+    "zh": "KakaoTalk 开放聊天咨询",
+    "ja": "KakaoTalk オープンチャット相談",
+    "vi": "KakaoTalk Open Chat"
+  },
+  "1:1 프라이빗 예약 신청하기": {
+    "en": "Request a 1:1 Private Reservation",
+    "zh": "申请 1:1 私享预约",
+    "ja": "1:1 プライベート予約を申し込む",
+    "vi": "Đăng ký đặt lịch riêng 1:1"
+  },
+  "청담동 100% 사전 예약제 1:1 프라이빗 살롱": {
+    "en": "Cheongdam · appointment-only 1:1 private salon",
+    "zh": "清潭洞 · 100% 预约制 1:1 私享沙龙",
+    "ja": "清潭洞 完全予約制 1:1 プライベートサロン",
+    "vi": "Cheongdam · salon riêng 1:1, chỉ nhận lịch hẹn trước"
+  },
+  "40년 장인의 손길,": {
+    "en": "The hands of forty years,",
+    "zh": "四十年匠人之手，",
+    "ja": "四十年の職人の手が、",
+    "vi": "Bàn tay của bốn mươi năm,"
+  },
+  "편백나무 숲속에서 만나는": {
+    "en": "in a private room of hinoki cypress —",
+    "zh": "在扁柏木的私享空间里，",
+    "ja": "ヒノキの個室で出会う、",
+    "vi": "trong căn phòng gỗ hinoki riêng —"
+  },
+  "온전한 휴식과 피부의 변화": {
+    "en": "true rest, and skin renewed",
+    "zh": "完整的休息与肌肤的改变",
+    "ja": "本当の休息と肌の変化",
+    "vi": "sự nghỉ ngơi trọn vẹn và làn da thay đổi"
+  },
+  "오직 한 분만을 위해 비워둔 프라이빗 편백나무 룸에서 프랑스 해양 코스메틱": {
+    "en": "In a hinoki room kept for one guest alone, experience the deep energy of French marine skincare",
+    "zh": "在只为一位客人留出的扁柏木私享房间里，感受法国海洋护肤品牌",
+    "ja": "お一人のためだけに空けたヒノキの個室で、フランスのマリンコスメ",
+    "vi": "Trong phòng hinoki riêng dành cho một khách duy nhất, hãy cảm nhận năng lượng sâu thẳm của mỹ phẩm biển Pháp"
+  },
+  "‘피토메르(PHYTOMER)’": {
+    "en": "‘PHYTOMER’",
+    "zh": "“菲迪曼 PHYTOMER”",
+    "ja": "「PHYTOMER（フィトメール）」",
+    "vi": "‘PHYTOMER’"
+  },
+  "의 깊은 에너지를 경험하세요. 40년 경력 원장의 섬세한 수기 테크닉이 지친 몸과 피부에 본연의 빛을 되돌려 드립니다.": {
+    "en": ". Forty years of a master esthetician’s delicate hand work return your tired body and skin to their own natural light.",
+    "zh": "的深层能量。四十年经验院长的细腻手法，让疲惫的身体与肌肤重拾原本的光彩。",
+    "ja": "の深いエネルギーを。四十年のキャリアを持つ院長の繊細な手技が、疲れた身体と肌に本来の輝きを取り戻します。",
+    "vi": ". Bốn mươi năm kinh nghiệm với kỹ thuật tay tinh tế của người sáng lập sẽ trả lại cho cơ thể mệt mỏi và làn da ánh sáng vốn có."
+  },
+  "1:1 맞춤 케어 예약하기": {
+    "en": "Book your 1:1 care",
+    "zh": "预约 1:1 定制护理",
+    "ja": "1:1 オーダーメイドケアを予約",
+    "vi": "Đặt lịch chăm sóc 1:1"
+  },
+  "프로그램 및 가격 안내": {
+    "en": "Programs & Prices",
+    "zh": "项目与价格",
+    "ja": "プログラム・料金",
+    "vi": "Liệu trình & Giá"
+  },
+  "에스테틱 원장 직강": {
+    "en": "By the director herself",
+    "zh": "院长亲自护理",
+    "ja": "院長みずから施術",
+    "vi": "Chính người sáng lập thực hiện"
+  },
+  "프랑스 정품 테라피": {
+    "en": "Authentic French therapy",
+    "zh": "法国正品护理",
+    "ja": "フランス正規セラピー",
+    "vi": "Liệu pháp chính hãng Pháp"
+  },
+  "편백 원목 프라이빗룸": {
+    "en": "Private hinoki room",
+    "zh": "扁柏木私享房间",
+    "ja": "ヒノキ無垢の個室",
+    "vi": "Phòng riêng gỗ hinoki"
+  },
+  "피톤치드 가득한 편백나무 원목 1인실": {
+    "en": "A private hinoki room full of phytoncides",
+    "zh": "充满植物杀菌素的扁柏木单人护理室",
+    "ja": "フィトンチッドあふれるヒノキ無垢の個室",
+    "vi": "Phòng hinoki riêng tràn đầy phytocide"
+  },
+  "1인 관리실": {
+    "en": "Private room",
+    "zh": "单人护理室",
+    "ja": "個室",
+    "vi": "Phòng riêng"
+  },
+  "피토메르·자격증": {
+    "en": "PHYTOMER · Licence",
+    "zh": "PHYTOMER·资质",
+    "ja": "PHYTOMER・資格証",
+    "vi": "PHYTOMER · Chứng chỉ"
+  },
+  "1:1 상담실": {
+    "en": "Consultation",
+    "zh": "1:1 咨询室",
+    "ja": "1:1 カウンセリング室",
+    "vi": "Phòng tư vấn"
+  },
+  "Skin, body_CD만의 세 가지 약속": {
+    "en": "Three promises, only at Skin, body_CD",
+    "zh": "Skin, body_CD 的三个承诺",
+    "ja": "Skin, body_CD だけの三つの約束",
+    "vi": "Ba lời hứa chỉ có tại Skin, body_CD"
+  },
+  "빠르게 유행을 쫓기보다, 40년 동안 지켜온 정직한 손길과 자연의 치유력으로 고객 한 분 한 분의 가장 아름다운 컨디션을 찾아드립니다.": {
+    "en": "Rather than chasing what is fashionable, we find your most beautiful condition with the honest touch and the healing of nature we have kept for forty years — one guest at a time.",
+    "zh": "我们不去追赶潮流，而是以四十年如一日守住的真诚手法与自然的治愈力，为每一位客人找回最美好的状态。",
+    "ja": "流行を追うのではなく、四十年間守ってきた誠実な手と自然の癒しで、お一人おひとりの最も美しいコンディションを整えます。",
+    "vi": "Không chạy theo xu hướng, chúng tôi tìm lại trạng thái đẹp nhất cho từng vị khách bằng bàn tay chân thành và sự chữa lành của thiên nhiên đã giữ trọn bốn mươi năm."
+  },
+  "40년 경력 원장의 1:1 맞춤 관리": {
+    "en": "One-to-one care by a 40-year master",
+    "zh": "四十年经验院长的一对一定制护理",
+    "ja": "四十年のキャリアを持つ院長の1:1ケア",
+    "vi": "Chăm sóc 1:1 bởi người có 40 năm nghề"
+  },
+  "피부 결, 근육의 뭉침, 순환 상태는 사람마다 모두 다릅니다. 40년 임상 노하우를 지닌 원장이 당일 컨디션을 세밀하게 진단하여 오직 당신만을 위한 1:1 수기 테라피를 진행합니다.": {
+    "en": "Skin texture, muscle tension and circulation differ in every person. The director, with forty years of clinical knowledge, reads the condition of the day in fine detail and works a one-to-one manual therapy made for you alone.",
+    "zh": "肤质、肌肉的紧绷、循环状态，每个人都不一样。拥有四十年临床经验的院长会细致诊断当天的状态，只为您一人进行 1:1 手技护理。",
+    "ja": "肌のきめ、筋肉のこわばり、巡りは一人ひとり違います。四十年の臨床経験を持つ院長がその日の状態を細やかに診断し、あなたのためだけの1:1手技を行います。",
+    "vi": "Bề mặt da, độ căng của cơ và tuần hoàn ở mỗi người một khác. Với bốn mươi năm kinh nghiệm, người sáng lập sẽ đọc kỹ trạng thái của ngày hôm đó và thực hiện liệu pháp tay 1:1 dành riêng cho bạn."
+  },
+  "동시간대 1인 프라이빗 전담 케어": {
+    "en": "One guest at a time, fully private",
+    "zh": "同一时段只服务一位客人",
+    "ja": "同時刻はお一人だけの完全個別ケア",
+    "vi": "Mỗi khung giờ chỉ một khách, hoàn toàn riêng tư"
+  },
+  "프랑스 해양 코스메틱 ‘피토메르’": {
+    "en": "French marine cosmetics, ‘PHYTOMER’",
+    "zh": "法国海洋护肤品牌“菲迪曼”",
+    "ja": "フランスのマリンコスメ「PHYTOMER」",
+    "vi": "Mỹ phẩm biển Pháp ‘PHYTOMER’"
+  },
+  "청정 브르타뉴 해안의 미네랄과 해양 활성 성분을 담은 세계적인 에스테틱 브랜드": {
+    "en": "Using only genuine products from",
+    "zh": "只使用源自清洁布列塔尼海岸的矿物质与海洋活性成分的全球护肤品牌",
+    "ja": "清らかなブルターニュ海岸のミネラルと海洋活性成分を湛えた世界的エステブランド",
+    "vi": "Chỉ dùng sản phẩm chính hãng của"
+  },
+  "피토메르(PHYTOMER)": {
+    "en": "PHYTOMER",
+    "zh": "“菲迪曼 PHYTOMER”",
+    "ja": "「PHYTOMER（フィトメール）」",
+    "vi": "PHYTOMER"
+  },
+  "정품만을 사용하여, 피부 깊숙한 곳부터 차오르는 수분과 탄력을 선사합니다.": {
+    "en": ", the world-renowned aesthetic house born of the minerals and marine actives of the clean Brittany coast, we bring hydration and firmness rising from deep within the skin.",
+    "zh": "的正品，从肌肤深处补充水分与弹性。",
+    "ja": "の正規品のみを使い、肌の奥から満ちるうるおいとハリをお届けします。",
+    "vi": ", thương hiệu mỹ phẩm danh tiếng thế giới sinh ra từ khoáng chất và hoạt chất biển của bờ biển Bretagne trong lành, mang đến độ ẩm và săn chắc dâng lên từ sâu trong da."
+  },
+  "프랑스 정품 에스테틱 라인 사용": {
+    "en": "Genuine French aesthetic line",
+    "zh": "使用法国正品沙龙线",
+    "ja": "フランス正規エステライン使用",
+    "vi": "Dùng dòng mỹ phẩm chính hãng Pháp"
+  },
+  "피톤치드 편백나무 원목 공간": {
+    "en": "A hinoki room steeped in phytoncides",
+    "zh": "充满植物杀菌素的扁柏木空间",
+    "ja": "フィトンチッドのヒノキ無垢空間",
+    "vi": "Không gian gỗ hinoki giàu phytocide"
+  },
+  "천연 편백나무 원목으로 마감된 아늑한 프라이빗 룸에서 은은한 피톤치드 향과 함께 도심 속 완벽한 쉼을 누리세요. 관리가 진행되는 동안 외부의 방해 없이 온전한 힐링이 이어집니다.": {
+    "en": "In a warm private room finished in natural hinoki, rest completely in the middle of the city with the soft scent of phytoncides around you. Your care continues from beginning to end without a single interruption.",
+    "zh": "在以天然扁柏木装修的温暖私享房间里，伴着淡淡的植物杀菌素香气，在都市中享受完整的休息。护理过程中不会受到任何打扰。",
+    "ja": "天然ヒノキ無垢で仕上げた温かな個室で、ほのかなフィトンチッドの香りとともに都会のなかの完全な休息を。施術の間、外部の妨げは一切ありません。",
+    "vi": "Trong căn phòng ấm áp ốp gỗ hinoki tự nhiên, hãy nghỉ ngơi trọn vẹn giữa lòng thành phố với hương phytocide dịu nhẹ. Suốt buổi chăm sóc, không có bất kỳ điều gì làm phiền bạn."
+  },
+  "쾌적한 공기 정화 및 아로마 테라피": {
+    "en": "Fresh purified air and aromatherapy",
+    "zh": "空气清新与香薰疗法",
+    "ja": "快適な空気清浄とアロマセラピー",
+    "vi": "Không khí sạch và liệu pháp hương thơm"
+  },
+  "시그니처 프로그램 안내": {
+    "en": "Signature Programs",
+    "zh": "招牌项目介绍",
+    "ja": "シグネチャープログラム",
+    "vi": "Liệu trình đặc trưng"
+  },
+  "모든 프로그램은 40년 경력 원장의 1:1 사전 피부·체형 진단 후 맞춤 진행됩니다.": {
+    "en": "Every program begins with a one-to-one skin and body consultation by the director, then follows what your skin and body ask for.",
+    "zh": "所有项目都在四十年经验院长进行 1:1 事前肤质·体态诊断后，量身进行。",
+    "ja": "すべてのプログラムは、四十年のキャリアを持つ院長による1:1の肌・体型カウンセリングの後、お一人に合わせて進めます。",
+    "vi": "Mọi liệu trình đều bắt đầu bằng buổi tư vấn da và cơ thể 1:1 của người sáng lập với bốn mươi năm kinh nghiệm, rồi đi theo điều da và cơ thể bạn cần."
+  },
+  "1시간 (60 min)": {
+    "en": "60 min",
+    "zh": "60分钟",
+    "ja": "60分",
+    "vi": "60 phút"
+  },
+  "스킨 케어": {
+    "en": "Skin Care",
+    "zh": "护肤管理",
+    "ja": "スキンケア",
+    "vi": "Chăm sóc da"
+  },
+  "피토메르 맞춤 수분·진정·탄력 집중 관리. 건조하고 예민해진 피부에 해양 미네랄 영양을 채우고 얼굴 윤곽과 피부결을 매끄럽게 정돈합니다.": {
+    "en": "A focused PHYTOMER treatment for hydration, soothing and firmness. Marine minerals feed dry, sensitive skin, and the facial contour and texture are smoothed into order.",
+    "zh": "菲迪曼定制的水分·镇静·弹力集中护理。为干燥敏感的肌肤补充海洋矿物营养，让面部轮廓与肌理变得细腻平滑。",
+    "ja": "PHYTOMERによる保湿・鎮静・ハリの集中ケア。乾燥して敏感になった肌に海洋ミネラルを与え、輪郭ときめをなめらかに整えます。",
+    "vi": "Liệu trình PHYTOMER tập trung cấp ẩm, làm dịu và săn chắc. Khoáng chất biển bù đắp cho làn da khô và nhạy cảm, đường nét khuôn mặt và bề mặt da được làm phẳng mịn."
+  },
+  "1회 관리 비용": {
+    "en": "Per session",
+    "zh": "单次护理费用",
+    "ja": "1回の料金",
+    "vi": "Mỗi buổi"
+  },
+  "원": {
+    "en": "KRW",
+    "zh": "韩元",
+    "ja": "ウォン",
+    "vi": "KRW"
+  },
+  "이 프로그램 예약": {
+    "en": "Book this program",
+    "zh": "预约此项目",
+    "ja": "このプログラムを予約",
+    "vi": "Đặt liệu trình này"
+  },
+  "바디 케어": {
+    "en": "Body Care",
+    "zh": "身体护理",
+    "ja": "ボディケア",
+    "vi": "Chăm sóc cơ thể"
+  },
+  "전신 순환 및 릴랙싱 아로마 테라피. 편백나무 공간에서 천연 아로마 오일과 부드럽고 깊은 수기 테크닉으로 정체된 림프 순환을 돕고 피로를 해소합니다.": {
+    "en": "Full-body circulation and relaxing aromatherapy. In the hinoki room, natural aroma oils and a soft, deep hand technique ease sluggish lymph flow and let fatigue go.",
+    "zh": "全身循环与放松香薰护理。在扁柏木空间里，以天然香薰精油和柔中带深的手法，帮助停滞的淋巴循环，缓解疲劳。",
+    "ja": "全身の巡りとリラックスのアロマセラピー。ヒノキの空間で、天然アロマオイルとやわらかく深い手技により滞ったリンパの流れを助け、疲れをほどきます。",
+    "vi": "Liệu pháp hương thơm thư giãn và lưu thông toàn thân. Trong không gian hinoki, tinh dầu thiên nhiên cùng kỹ thuật tay mềm mà sâu giúp dòng bạch huyết ứ trệ lưu thông và giải tỏa mệt mỏi."
+  },
+  "2시간 (120 min)": {
+    "en": "120 min",
+    "zh": "120分钟",
+    "ja": "120分",
+    "vi": "120 phút"
+  },
+  "스킨 + 바디 스페셜": {
+    "en": "Skin + Body Special",
+    "zh": "护肤 + 身体 特别护理",
+    "ja": "スキン＋ボディ スペシャル",
+    "vi": "Da + Cơ thể Đặc biệt"
+  },
+  "원장 추천 시그니처 풀코스 케어. 전신 아로마 바디 순환 케어와 피토메르 프리미엄 페이셜 집중 관리를 결합하여 머리부터 발끝까지 최상의 컨디션을 완성합니다.": {
+    "en": "The director’s signature full course. A full-body aromatic circulation treatment is joined with an intensive PHYTOMER premium facial, bringing your condition from head to toe to its very best.",
+    "zh": "院长推荐的招牌全套护理。结合全身香薰身体循环护理与菲迪曼高端面部集中护理，从头到脚成就最佳状态。",
+    "ja": "院長おすすめのシグネチャー。全身アロマボディケアとPHYTOMERのプレミアムフェイシャルを組み合わせ、頭のてっぺんからつま先まで最高の状態に導きます。",
+    "vi": "Liệu trình trọn gói đặc trưng của người sáng lập. Chăm sóc tuần hoàn toàn thân bằng hương thơm kết hợp với facial cao cấp PHYTOMER, đưa trạng thái từ đầu đến chân lên mức tốt nhất."
+  },
+  "근육 심부 마사지": {
+    "en": "Deep Muscle Massage",
+    "zh": "深层肌肉按摩",
+    "ja": "深部筋マッサージ",
+    "vi": "Massage cơ sâu"
+  },
+  "뭉친 근육 이완 및 체형 밸런스 집중 케어. 목·어깨·등과 같이 깊게 경직된 속근육을 40년 경력의 정교한 압으로 풀어주어 무너진 바디 밸런스를 바로잡습니다.": {
+    "en": "A focused release for tight muscles and body balance. Forty years of precise pressure loosens the deep muscles of the neck, shoulders and back, setting a body that has fallen out of line back to rights.",
+    "zh": "放松僵硬肌肉、调整体态的集中护理。以四十年经验的精准手法松开颈、肩、背等深层僵硬的肌肉，扶正失衡的身体线条。",
+    "ja": "こわばった筋肉の緩和とボディバランスの集中ケア。首・肩・背中など深く固まったインナーマッスルを四十年の正確な圧でほどき、崩れたバランスを整えます。",
+    "vi": "Liệu trình tập trung làm mềm cơ căng và cân bằng cơ thể. Áp lực chính xác của bốn mươi năm kinh nghiệm sẽ gỡ những bó cơ sâu nơi cổ, vai và lưng, đưa cơ thể lệch lạc trở lại cân bằng."
+  },
+  "스페셜 풀코스 혜택가": {
+    "en": "Special full-course price",
+    "zh": "全套特别优惠价",
+    "ja": "スペシャルフルコース価格",
+    "vi": "Giá trọn gói ưu đãi"
+  },
+  "원장 추천 SIGNATURE": {
+    "en": "Director’s Signature",
+    "zh": "院长推荐 SIGNATURE",
+    "ja": "院長おすすめ SIGNATURE",
+    "vi": "Người sáng lập giới thiệu"
+  },
+  "스페셜 예약": {
+    "en": "Book the special",
+    "zh": "预约特别护理",
+    "ja": "スペシャルを予約",
+    "vi": "Đặt gói đặc biệt"
+  },
+  "1:1 프라이빗": {
+    "en": "1:1 Private",
+    "zh": "1:1 私享",
+    "ja": "1:1 プライベート",
+    "vi": "1:1 Riêng tư"
+  },
+  "예약 상담 신청": {
+    "en": "Reservation Request",
+    "zh": "预约咨询申请",
+    "ja": "ご予約のご相談",
+    "vi": "Đăng ký đặt lịch"
+  },
+  "Skin, body_CD는 고객님 한 분만을 위한 온전한 휴식과 세심한 케어를 위해": {
+    "en": "Skin, body_CD works",
+    "zh": "为让您享受",
+    "ja": "お一人だけの完全な休息と丁寧なケアのため、",
+    "vi": "Skin, body_CD"
+  },
+  "100% 사전 예약제": {
+    "en": "by appointment only",
+    "zh": "100% 预约制",
+    "ja": "完全予約制",
+    "vi": "chỉ nhận lịch hẹn trước"
+  },
+  "로 운영됩니다. 원하시는 프로그램과 일정을 남겨주시면 확인 후 신속히 안내해 드리겠습니다.": {
+    "en": ", for the complete rest and the attentive care of one guest at a time. Leave the program and the day you would like, and we will come back to you shortly.",
+    "zh": "的完整休息与细致护理，请留下您希望的项目与时间，确认后我们会尽快回复。",
+    "ja": "で運営しています。ご希望のプログラムと日程をお知らせいただければ、確認のうえ折り返しご案内いたします。",
+    "vi": ", để mỗi vị khách có sự nghỉ ngơi trọn vẹn và chăm sóc tận tâm. Hãy để lại liệu trình và thời gian bạn muốn, chúng tôi sẽ xác nhận và phản hồi sớm."
+  },
+  "운영 시간 안내": {
+    "en": "Opening hours",
+    "zh": "营业时间",
+    "ja": "営業時間",
+    "vi": "Giờ mở cửa"
+  },
+  "10:00 AM – 09:00 PM (사전 예약제 운영)": {
+    "en": "10:00 AM – 9:00 PM (by appointment)",
+    "zh": "10:00 – 21:00（预约制）",
+    "ja": "10:00 – 21:00（完全予約制）",
+    "vi": "10:00 – 21:00 (theo lịch hẹn)"
+  },
+  "1인 프라이빗 룸 보장": {
+    "en": "A private room of your own",
+    "zh": "专属私享房间",
+    "ja": "貸切の個室",
+    "vi": "Phòng riêng cho riêng bạn"
+  },
+  "편백나무 룸에서 원장 1:1 전담 관리": {
+    "en": "One-to-one with the director in a hinoki room",
+    "zh": "在扁柏木房间由院长 1:1 专属护理",
+    "ja": "ヒノキの個室で院長が1:1で担当",
+    "vi": "1:1 cùng người sáng lập trong phòng hinoki"
+  },
+  "전화 예약": {
+    "en": "Call to book",
+    "zh": "电话预约",
+    "ja": "電話予約",
+    "vi": "Gọi đặt lịch"
+  },
+  "카카오톡 오픈채팅": {
+    "en": "KakaoTalk Open Chat",
+    "zh": "KakaoTalk 开放聊天",
+    "ja": "KakaoTalk オープンチャット",
+    "vi": "KakaoTalk Open Chat"
+  },
+  "1:1 채팅으로 문의하기": {
+    "en": "Ask in a 1:1 chat",
+    "zh": "1:1 聊天咨询",
+    "ja": "1:1チャットで相談",
+    "vi": "Nhắn tin 1:1"
+  },
+  "문자·전화·카카오톡 오픈채팅으로 예약을 남겨 주시면 원장님이 직접 확인한 뒤 확정 안내를 드립니다.": {
+    "en": "Leave your booking by text, phone or KakaoTalk Open Chat, and the director will look at it herself and confirm it for you.",
+    "zh": "通过短信、电话或 KakaoTalk 开放聊天留下预约，院长会亲自确认后为您确定。",
+    "ja": "SMS・電話・KakaoTalkオープンチャットでご予約をお知らせいただければ、院長が直接確認して確定のご案内をいたします。",
+    "vi": "Hãy để lại lịch hẹn qua tin nhắn, điện thoại hoặc KakaoTalk Open Chat, người sáng lập sẽ tự xem và xác nhận cho bạn."
+  },
+  "희망 프로그램 선택": {
+    "en": "Program",
+    "zh": "选择项目",
+    "ja": "ご希望のプログラム",
+    "vi": "Chọn liệu trình"
+  },
+  "케어 프로그램을 선택해 주세요": {
+    "en": "Please choose a program",
+    "zh": "请选择护理项目",
+    "ja": "ケアプログラムをお選びください",
+    "vi": "Vui lòng chọn liệu trình"
+  },
+  "스킨 케어 (1시간 / 100,000원)": {
+    "en": "Skin Care (60 min / 100,000 KRW)",
+    "zh": "护肤管理（60分钟 / 100,000韩元）",
+    "ja": "スキンケア（60分 / 100,000ウォン）",
+    "vi": "Chăm sóc da (60 phút / 100,000 KRW)"
+  },
+  "바디 케어 (1시간 / 150,000원)": {
+    "en": "Body Care (60 min / 150,000 KRW)",
+    "zh": "身体护理（60分钟 / 150,000韩元）",
+    "ja": "ボディケア（60分 / 150,000ウォン）",
+    "vi": "Chăm sóc cơ thể (60 phút / 150,000 KRW)"
+  },
+  "★ 스킨 + 바디 스페셜 (2시간 / 200,000원)": {
+    "en": "★ Skin + Body Special (120 min / 200,000 KRW)",
+    "zh": "★ 护肤 + 身体 特别护理（120分钟 / 200,000韩元）",
+    "ja": "★ スキン＋ボディ スペシャル（120分 / 200,000ウォン）",
+    "vi": "★ Da + Cơ thể Đặc biệt (120 phút / 200,000 KRW)"
+  },
+  "근육 심부 마사지 (1시간 / 100,000원)": {
+    "en": "Deep Muscle Massage (60 min / 100,000 KRW)",
+    "zh": "深层肌肉按摩（60分钟 / 100,000韩元）",
+    "ja": "深部筋マッサージ（60分 / 100,000ウォン）",
+    "vi": "Massage cơ sâu (60 phút / 100,000 KRW)"
+  },
+  "희망 방문 날짜": {
+    "en": "Preferred date",
+    "zh": "希望到访日期",
+    "ja": "ご希望の日",
+    "vi": "Ngày mong muốn"
+  },
+  "희망 시간대": {
+    "en": "Preferred time",
+    "zh": "希望时段",
+    "ja": "ご希望の時間",
+    "vi": "Giờ mong muốn"
+  },
+  "시간 선택": {
+    "en": "Select a time",
+    "zh": "选择时间",
+    "ja": "時間を選択",
+    "vi": "Chọn giờ"
+  },
+  "오전 10:00": {
+    "en": "10:00 AM",
+    "zh": "上午10:00",
+    "ja": "10:00",
+    "vi": "10:00"
+  },
+  "오전 11:30": {
+    "en": "11:30 AM",
+    "zh": "上午11:30",
+    "ja": "11:30",
+    "vi": "11:30"
+  },
+  "오후 01:30": {
+    "en": "01:30 PM",
+    "zh": "下午01:30",
+    "ja": "13:30",
+    "vi": "13:30"
+  },
+  "오후 03:00": {
+    "en": "03:00 PM",
+    "zh": "下午03:00",
+    "ja": "15:00",
+    "vi": "15:00"
+  },
+  "오후 04:30": {
+    "en": "04:30 PM",
+    "zh": "下午04:30",
+    "ja": "16:30",
+    "vi": "16:30"
+  },
+  "오후 06:00": {
+    "en": "06:00 PM",
+    "zh": "下午06:00",
+    "ja": "18:00",
+    "vi": "18:00"
+  },
+  "오후 07:30": {
+    "en": "07:30 PM",
+    "zh": "下午07:30",
+    "ja": "19:30",
+    "vi": "19:30"
+  },
+  "성함": {
+    "en": "Name",
+    "zh": "姓名",
+    "ja": "お名前",
+    "vi": "Họ tên"
+  },
+  "연락처": {
+    "en": "Phone",
+    "zh": "联系方式",
+    "ja": "ご連絡先",
+    "vi": "Số điện thoại"
+  },
+  "피부 고민 또는 요청사항 (선택)": {
+    "en": "Skin concerns or requests (optional)",
+    "zh": "肌肤困扰或需求（选填）",
+    "ja": "肌のお悩み・ご要望（任意）",
+    "vi": "Vấn đề về da hoặc yêu cầu (không bắt buộc)"
+  },
+  "예약 내용 확인하고 보내기": {
+    "en": "Review and send",
+    "zh": "确认内容并发送",
+    "ja": "内容を確認して送信",
+    "vi": "Xem lại và gửi"
+  },
+  "또는": {
+    "en": "or",
+    "zh": "或",
+    "ja": "または",
+    "vi": "hoặc"
+  },
+  "전화 예약하기": {
+    "en": "to book by phone",
+    "zh": "电话预约",
+    "ja": "電話で予約",
+    "vi": "để đặt lịch qua điện thoại"
+  },
+  "카카오톡 오픈채팅으로 예약 문의": {
+    "en": "Ask about a booking on KakaoTalk Open Chat",
+    "zh": "通过 KakaoTalk 开放聊天咨询预约",
+    "ja": "KakaoTalkオープンチャットで予約相談",
+    "vi": "Hỏi đặt lịch qua KakaoTalk Open Chat"
+  },
+  "작성하신 내용은 문자로 바로 보내실 수 있어요. 전화나 카카오톡 오픈채팅으로 문의하셔도 됩니다.": {
+    "en": "What you write can be sent by text right away. Phone and KakaoTalk Open Chat work just as well.",
+    "zh": "填写的内容可以直接用短信发送，也欢迎电话或 KakaoTalk 开放聊天咨询。",
+    "ja": "ご記入の内容はそのままSMSで送れます。お電話やKakaoTalkオープンチャットでのご相談もどうぞ。",
+    "vi": "Nội dung bạn viết có thể gửi ngay bằng tin nhắn. Điện thoại và KakaoTalk Open Chat cũng được."
+  },
+  "오시는 길 및 이용 안내": {
+    "en": "Location & Visiting",
+    "zh": "交通指南与使用说明",
+    "ja": "アクセスとご利用案内",
+    "vi": "Đường đến & Hướng dẫn"
+  },
+  "서울 강남구 청담동 122-35 신원아침도시마인 3층 312호": {
+    "en": "3F Room 312, Shinwon Achimdosi Main, 122-35 Cheongdam-dong, Gangnam-gu, Seoul",
+    "zh": "首尔市江南区清潭洞 122-35 Shinwon Achimdosi Main 3楼 312室",
+    "ja": "ソウル市江南区清潭洞122-35 シンウォン・アチムドシ・マイン3階312号",
+    "vi": "Tầng 3, phòng 312, Shinwon Achimdosi Main, 122-35 Cheongdam-dong, Gangnam-gu, Seoul"
+  },
+  "주소 복사하기": {
+    "en": "Copy address",
+    "zh": "复制地址",
+    "ja": "住所をコピー",
+    "vi": "Sao chép địa chỉ"
+  },
+  "건물 내 주차장 완비 (방문 시 주차 지원)": {
+    "en": "Parking in the building (help with parking on arrival)",
+    "zh": "楼内设停车场（到访时可协助停车）",
+    "ja": "館内駐車場完備（ご来店時に駐車サポート）",
+    "vi": "Có bãi đỗ xe trong tòa nhà (hỗ trợ đỗ xe khi đến)"
+  },
+  "신원아침도시마인 건물 내 전용 주차장을 여유롭게 이용하실 수 있으며, 케어 시간 동안 주차 지원을 도와드립니다.": {
+    "en": "The building has a car park of its own with room to spare, and we help with parking while you are in your care.",
+    "zh": "可宽松使用楼内专用停车场，护理期间我们也会协助停车。",
+    "ja": "建物内の専用駐車場をゆったりご利用いただけ、施術中も駐車のサポートをいたします。",
+    "vi": "Tòa nhà có bãi đỗ xe riêng rộng rãi, và chúng tôi hỗ trợ đỗ xe trong suốt thời gian bạn được chăm sóc."
+  },
+  "100% 사전 예약제 프라이빗 운영": {
+    "en": "Appointment-only, fully private",
+    "zh": "100% 预约制私享运营",
+    "ja": "完全予約制のプライベート運営",
+    "vi": "Chỉ nhận lịch hẹn, hoàn toàn riêng tư"
+  },
+  "고객님 간의 동선이 겹치지 않도록 예약 시간 조율 후 단독 편백나무 룸에서 집중 케어를 진행합니다.": {
+    "en": "We arrange booking times so that guests never cross paths, and your care takes place in a hinoki room of your own.",
+    "zh": "我们协调预约时间，让客人之间互不照面，护理在专属于您的扁柏木房间内进行。",
+    "ja": "お客様同士の動線が重ならないよう時間を調整し、貸切のヒノキの個室でケアを行います。",
+    "vi": "Chúng tôi sắp xếp giờ hẹn để các vị khách không gặp nhau, và buổi chăm sóc diễn ra trong phòng hinoki riêng của bạn."
+  },
+  "전화 주시면 원하시는 날짜와 시간을 바로 확인해 드립니다. 예약 문의는 운영 시간(10:00 – 21:00) 안에 받고 있습니다.": {
+    "en": "Call us and we will check the day and time you want right away. Booking enquiries are taken within opening hours (10:00 – 21:00).",
+    "zh": "来电即可为您即时确认希望的日期与时间。预约咨询请在营业时间（10:00 – 21:00）内联系我们。",
+    "ja": "お電話いただければ、ご希望の日時をすぐに確認いたします。ご予約のご相談は営業時間（10:00 – 21:00）に承ります。",
+    "vi": "Gọi cho chúng tôi và bạn sẽ được xác nhận ngay ngày giờ mong muốn. Chúng tôi nhận yêu cầu đặt lịch trong giờ mở cửa (10:00 – 21:00)."
+  },
+  "카카오톡 오픈채팅 상담": {
+    "en": "KakaoTalk Open Chat",
+    "zh": "KakaoTalk 开放聊天咨询",
+    "ja": "KakaoTalk オープンチャット相談",
+    "vi": "Tư vấn qua KakaoTalk Open Chat"
+  },
+  "카카오톡으로도 예약·가격 문의를 받고 있습니다. 운영 시간(10:00 – 21:00) 안에 확인 후 답변드립니다.": {
+    "en": "You can ask about bookings and prices on KakaoTalk too. We reply within opening hours (10:00 – 21:00).",
+    "zh": "也可以通过 KakaoTalk 咨询预约与价格。营业时间（10:00 – 21:00）内会确认后回复。",
+    "ja": "KakaoTalkでもご予約・料金のご相談を承っています。営業時間（10:00 – 21:00）内に確認して返信いたします。",
+    "vi": "Bạn cũng có thể hỏi về đặt lịch và giá trên KakaoTalk. Chúng tôi trả lời trong giờ mở cửa (10:00 – 21:00)."
+  },
+  "오픈채팅 바로가기": {
+    "en": "Open the chat",
+    "zh": "进入开放聊天",
+    "ja": "オープンチャットを開く",
+    "vi": "Mở cuộc trò chuyện"
+  },
+  "인스타그램 바로가기": {
+    "en": "Open Instagram",
+    "zh": "前往 Instagram",
+    "ja": "Instagramを開く",
+    "vi": "Mở Instagram"
+  },
+  "3F · 312호": {
+    "en": "3F · Room 312",
+    "zh": "3F · 312室",
+    "ja": "3F・312号室",
+    "vi": "3F · Phòng 312"
+  },
+  "서울 강남구 청담동 122-35": {
+    "en": "122-35 Cheongdam-dong, Gangnam-gu",
+    "zh": "首尔江南区清潭洞 122-35",
+    "ja": "ソウル江南区清潭洞122-35",
+    "vi": "122-35 Cheongdam-dong, quận Gangnam"
+  },
+  "신원아침도시마인 3층 312호": {
+    "en": "Shinwon Achimdosi Main, 3F Room 312",
+    "zh": "Shinwon Achimdosi Main 3楼 312室",
+    "ja": "シンウォン・アチムドシ・マイン3階312号",
+    "vi": "Shinwon Achimdosi Main, tầng 3 phòng 312"
+  },
+  "네이버 지도 보기": {
+    "en": "Open Naver Map",
+    "zh": "打开 Naver 地图",
+    "ja": "Naverマップを開く",
+    "vi": "Mở Naver Map"
+  },
+  "카카오맵 보기": {
+    "en": "Open KakaoMap",
+    "zh": "打开 KakaoMap",
+    "ja": "KakaoMapを開く",
+    "vi": "Mở KakaoMap"
+  },
+  "건물 내 주차장 완비 (주차 지원) · 100% 사전 예약제 프라이빗 운영": {
+    "en": "Parking in the building · appointment-only, fully private",
+    "zh": "楼内停车场 · 100% 预约制私享运营",
+    "ja": "館内駐車場・完全予約制プライベート運営",
+    "vi": "Bãi đỗ xe trong tòa nhà · chỉ nhận lịch hẹn, hoàn toàn riêng tư"
+  },
+  "예약 전화": {
+    "en": "Booking",
+    "zh": "预约电话",
+    "ja": "予約電話",
+    "vi": "Đặt lịch"
+  },
+  "오픈채팅 문의": {
+    "en": "Open chat",
+    "zh": "开放聊天咨询",
+    "ja": "オープンチャット",
+    "vi": "Open chat"
+  },
+  "프로그램": {
+    "en": "Programs",
+    "zh": "项目",
+    "ja": "プログラム",
+    "vi": "Liệu trình"
+  },
+  "예약 신청": {
+    "en": "Booking",
+    "zh": "预约",
+    "ja": "ご予約",
+    "vi": "Đặt lịch"
+  },
+  "예약 내용을": {
+    "en": "Please send your",
+    "zh": "请将预约内容",
+    "ja": "ご予約内容を",
+    "vi": "Hãy gửi nội dung đặt lịch"
+  },
+  "문자로 보내 주세요": {
+    "en": "reservation by text",
+    "zh": "以短信发送给我们",
+    "ja": "SMSでお送りください",
+    "vi": "qua tin nhắn"
+  },
+  "문자로 보낼 내용 · 길게 눌러 복사할 수 있어요": {
+    "en": "The message to send · press and hold to copy",
+    "zh": "将要发送的内容 · 可长按复制",
+    "ja": "送信する内容・長押しでコピーできます",
+    "vi": "Nội dung sẽ gửi · nhấn giữ để sao chép"
+  },
+  "아래": {
+    "en": "Tap",
+    "zh": "点击下方",
+    "ja": "下の",
+    "vi": "Nhấn"
+  },
+  "문자로 예약 보내기": {
+    "en": "Send by text",
+    "zh": "用短信发送预约",
+    "ja": "SMSで予約を送る",
+    "vi": "Gửi đặt lịch bằng tin nhắn"
+  },
+  "를 누르면 문자 앱이 열리고 내용이 그대로 채워집니다. 보내기만 누르시면 원장님이 확인 후": {
+    "en": ", and your messaging app opens with the message already filled in. Just press send, and the director will reply with",
+    "zh": "按钮，短信应用会打开并自动填好内容。只需按下发送，院长确认后会",
+    "ja": "ボタンを押すとSMSアプリが開き、内容がそのまま入ります。送信を押していただければ、院長が確認のうえ",
+    "vi": ", ứng dụng tin nhắn sẽ mở ra với nội dung đã điền sẵn. Chỉ cần nhấn gửi, người sáng lập sẽ xem và gửi bạn"
+  },
+  "확정 안내": {
+    "en": "a confirmation",
+    "zh": "确认通知",
+    "ja": "確定のご連絡",
+    "vi": "xác nhận"
+  },
+  "를 드립니다. 카카오톡 오픈채팅으로 문의하실 때는 위 예약 내용을 길게 눌러 복사한 뒤 붙여넣어 주세요.": {
+    "en": ". To ask on KakaoTalk Open Chat, press and hold the booking text above to copy it, then paste it in.",
+    "zh": "。如通过 KakaoTalk 开放聊天咨询，请长按上方预约内容复制后粘贴。",
+    "ja": "をお送りします。KakaoTalkオープンチャットでご相談の際は、上の予約内容を長押ししてコピーし、貼り付けてください。",
+    "vi": ". Nếu muốn hỏi qua KakaoTalk Open Chat, hãy nhấn giữ nội dung đặt lịch ở trên để sao chép rồi dán vào."
+  },
+  "바로 전화하기 · 010-5000-7937": {
+    "en": "Call now · 010-5000-7937",
+    "zh": "立即致电 · 010-5000-7937",
+    "ja": "今すぐ電話・010-5000-7937",
+    "vi": "Gọi ngay · 010-5000-7937"
+  },
+  "카카오톡으로 예약 문의": {
+    "en": "Ask about a booking on KakaoTalk",
+    "zh": "通过 KakaoTalk 咨询预约",
+    "ja": "KakaoTalkで予約相談",
+    "vi": "Hỏi đặt lịch qua KakaoTalk"
+  },
+  "문자 내용 복사하기": {
+    "en": "Copy the message",
+    "zh": "复制短信内容",
+    "ja": "SMS内容をコピー",
+    "vi": "Sao chép nội dung"
+  },
+  "닫기": {
+    "en": "Close",
+    "zh": "关闭",
+    "ja": "閉じる",
+    "vi": "Đóng"
+  }
+};
+  var ATTR = {
+  "Skin, body_CD — 맨 위로": {
+    "en": "Skin, body_CD — back to top",
+    "zh": "Skin, body_CD — 返回顶部",
+    "ja": "Skin, body_CD — ページ上部へ",
+    "vi": "Skin, body_CD — lên đầu trang"
+  },
+  "주요 메뉴": {
+    "en": "Main menu",
+    "zh": "主菜单",
+    "ja": "メインメニュー",
+    "vi": "Menu chính"
+  },
+  "전화 예약 010-5000-7937": {
+    "en": "Call to book 010-5000-7937",
+    "zh": "电话预约 010-5000-7937",
+    "ja": "電話予約 010-5000-7937",
+    "vi": "Gọi đặt lịch 010-5000-7937"
+  },
+  "메뉴 열기": {
+    "en": "Open menu",
+    "zh": "打开菜单",
+    "ja": "メニューを開く",
+    "vi": "Mở menu"
+  },
+  "메뉴 닫기": {
+    "en": "Close menu",
+    "zh": "关闭菜单",
+    "ja": "メニューを閉じる",
+    "vi": "Đóng menu"
+  },
+  "편백나무 원목 1인 관리실 전경 — 관리 베드와 편백나무 벽면": {
+    "en": "The private hinoki treatment room — care bed and hinoki walls",
+    "zh": "扁柏木单人护理室全景——护理床与扁柏木墙面",
+    "ja": "ヒノキ無垢の個室全景 — 施術ベッドとヒノキの壁",
+    "vi": "Phòng chăm sóc hinoki riêng — giường và vách gỗ hinoki"
+  },
+  "피톤치드 가득한 편백나무 원목 1인실": {
+    "en": "A private hinoki room full of phytoncides",
+    "zh": "充满植物杀菌素的扁柏木单人护理室",
+    "ja": "フィトンチッドあふれるヒノキ無垢の個室",
+    "vi": "Phòng hinoki riêng tràn đầy phytocide"
+  },
+  "피토메르 정품 제품 선반과 벽면의 미용사면허증·프로그램 액자": {
+    "en": "Genuine PHYTOMER products, with the esthetician’s licence and program frames on the wall",
+    "zh": "菲迪曼正品陈列架与墙上的美容师执照、项目相框",
+    "ja": "PHYTOMER正規品の棚と、壁の美容師免許・プログラム額",
+    "vi": "Kệ sản phẩm PHYTOMER chính hãng cùng khung giấy phép và liệu trình trên tường"
+  },
+  "프랑스 정품 피토메르와 미용사 면허·프로그램": {
+    "en": "Genuine French PHYTOMER, the licence and the programs",
+    "zh": "法国正品菲迪曼与美容师执照・项目",
+    "ja": "フランス正規PHYTOMERと美容師免許・プログラム",
+    "vi": "PHYTOMER chính hãng Pháp, giấy phép và liệu trình"
+  },
+  "편백나무 원목 1:1 상담 공간 — 책상과 의자": {
+    "en": "The hinoki one-to-one consultation room — desk and chairs",
+    "zh": "扁柏木 1:1 咨询空间——书桌与椅子",
+    "ja": "ヒノキ無垢の1:1カウンセリング空間 — 机と椅子",
+    "vi": "Không gian tư vấn 1:1 gỗ hinoki — bàn và ghế"
+  },
+  "편백나무 원목 1:1 상담 공간": {
+    "en": "A hinoki room for one-to-one consultation",
+    "zh": "扁柏木 1:1 咨询空间",
+    "ja": "ヒノキ無垢の1:1カウンセリング空間",
+    "vi": "Phòng hinoki tư vấn 1:1"
+  },
+  "공간 사진 고르기": {
+    "en": "Choose a space photo",
+    "zh": "选择空间照片",
+    "ja": "空間写真を選ぶ",
+    "vi": "Chọn ảnh không gian"
+  },
+  "40년 경력의 Skin, body_CD 원장": {
+    "en": "The director of Skin, body_CD, forty years in practice",
+    "zh": "拥有四十年经验的 Skin, body_CD 院长",
+    "ja": "四十年のキャリアを持つ Skin, body_CD 院長",
+    "vi": "Người sáng lập Skin, body_CD với bốn mươi năm nghề"
+  },
+  "성함을 입력해 주세요": {
+    "en": "Please enter your name",
+    "zh": "请输入姓名",
+    "ja": "お名前をご入力ください",
+    "vi": "Vui lòng nhập họ tên"
+  },
+  "예: 속건조 개선 희망, 어깨 뭉침 집중 케어 원함, 차량 방문 예정 등": {
+    "en": "e.g. inner dryness, tight shoulders, arriving by car",
+    "zh": "例：希望改善内在干燥、肩颈僵硬集中护理、将开车前往等",
+    "ja": "例：内側からの乾燥、肩こりの集中ケア希望、車で来店 など",
+    "vi": "Vd: da khô từ bên trong, vai gáy căng, sẽ đến bằng ô tô"
+  },
+  "인스타그램 @sknnbody.CD (새 창에서 열기)": {
+    "en": "Instagram @sknnbody.CD (opens in a new window)",
+    "zh": "Instagram @sknnbody.CD（在新窗口打开）",
+    "ja": "Instagram @sknnbody.CD（新しいウィンドウで開きます）",
+    "vi": "Instagram @sknnbody.CD (mở trong cửa sổ mới)"
+  },
+  "카카오톡 오픈채팅 문의 (새 창에서 열기)": {
+    "en": "KakaoTalk Open Chat (opens in a new window)",
+    "zh": "KakaoTalk 开放聊天咨询（在新窗口打开）",
+    "ja": "KakaoTalkオープンチャット（新しいウィンドウで開きます）",
+    "vi": "KakaoTalk Open Chat (mở trong cửa sổ mới)"
+  }
+};
+  var MSG = {
+  "ko": {
+    "address": "서울 강남구 청담동 122-35 신원아침도시마인 3층 312호",
+    "copyAddr": "주소 복사하기",
+    "addrCopied": "주소가 복사되었습니다",
+    "addrHold": "길게 눌러 복사해 주세요",
+    "msgCopied": "문자 내용이 복사되었습니다. 문자 앱에 붙여넣어 주세요.",
+    "msgBlocked": "복사가 막혀 있어요. 위 내용을 길게 눌러 복사해 주세요.",
+    "smsFallback": "문자 앱이 열리지 않으면 위 내용을 길게 눌러 복사한 뒤 010-5000-7937로 보내 주세요.",
+    "menuOpen": "메뉴 열기",
+    "menuClose": "메뉴 닫기",
+    "smsHead": "[Skin, body_CD 예약 신청]",
+    "kName": "성함",
+    "kPhone": "연락처",
+    "kProgram": "프로그램",
+    "kWhen": "희망 일시",
+    "kMemo": "요청사항"
+  },
+  "en": {
+    "address": "3F Room 312, Shinwon Achimdosi Main, 122-35 Cheongdam-dong, Gangnam-gu, Seoul",
+    "copyAddr": "Copy address",
+    "addrCopied": "Address copied",
+    "addrHold": "Press and hold to copy",
+    "msgCopied": "Message copied. Paste it into your messaging app.",
+    "msgBlocked": "Copying is blocked. Press and hold the text above to copy it.",
+    "smsFallback": "If your messaging app does not open, press and hold the text above to copy it and send it to 010-5000-7937.",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "smsHead": "[Skin, body_CD — Reservation Request]",
+    "kName": "Name",
+    "kPhone": "Phone",
+    "kProgram": "Program",
+    "kWhen": "Preferred date & time",
+    "kMemo": "Requests"
+  },
+  "zh": {
+    "address": "首尔市江南区清潭洞 122-35 Shinwon Achimdosi Main 3楼 312室",
+    "copyAddr": "复制地址",
+    "addrCopied": "地址已复制",
+    "addrHold": "请长按复制",
+    "msgCopied": "短信内容已复制，请粘贴到短信应用中。",
+    "msgBlocked": "复制被阻止。请长按上方内容复制。",
+    "smsFallback": "如果短信应用没有打开，请长按上方内容复制后发送到 010-5000-7937。",
+    "menuOpen": "打开菜单",
+    "menuClose": "关闭菜单",
+    "smsHead": "[Skin, body_CD 预约申请]",
+    "kName": "姓名",
+    "kPhone": "联系方式",
+    "kProgram": "项目",
+    "kWhen": "希望日期时间",
+    "kMemo": "需求"
+  },
+  "ja": {
+    "address": "ソウル市江南区清潭洞122-35 シンウォン・アチムドシ・マイン3階312号",
+    "copyAddr": "住所をコピー",
+    "addrCopied": "住所をコピーしました",
+    "addrHold": "長押ししてコピーしてください",
+    "msgCopied": "SMS内容をコピーしました。SMSアプリに貼り付けてください。",
+    "msgBlocked": "コピーができない環境です。上の内容を長押ししてコピーしてください。",
+    "smsFallback": "SMSアプリが開かない場合は、上の内容を長押ししてコピーし、010-5000-7937 にお送りください。",
+    "menuOpen": "メニューを開く",
+    "menuClose": "メニューを閉じる",
+    "smsHead": "[Skin, body_CD ご予約申込]",
+    "kName": "お名前",
+    "kPhone": "ご連絡先",
+    "kProgram": "プログラム",
+    "kWhen": "ご希望日時",
+    "kMemo": "ご要望"
+  },
+  "vi": {
+    "address": "Tầng 3, phòng 312, Shinwon Achimdosi Main, 122-35 Cheongdam-dong, Gangnam-gu, Seoul",
+    "copyAddr": "Sao chép địa chỉ",
+    "addrCopied": "Đã sao chép địa chỉ",
+    "addrHold": "Nhấn giữ để sao chép",
+    "msgCopied": "Đã sao chép nội dung. Hãy dán vào ứng dụng tin nhắn.",
+    "msgBlocked": "Không thể sao chép. Hãy nhấn giữ nội dung phía trên để sao chép.",
+    "smsFallback": "Nếu ứng dụng tin nhắn không mở, hãy nhấn giữ nội dung phía trên để sao chép rồi gửi đến 010-5000-7937.",
+    "menuOpen": "Mở menu",
+    "menuClose": "Đóng menu",
+    "smsHead": "[Skin, body_CD — Đăng ký đặt lịch]",
+    "kName": "Họ tên",
+    "kPhone": "Số điện thoại",
+    "kProgram": "Liệu trình",
+    "kWhen": "Ngày giờ mong muốn",
+    "kMemo": "Yêu cầu"
+  }
+};
+
+  var langSelect = document.getElementById('lang-select');
+  var galleryShow = null;
+  var galleryShown = 0;
+
+  function t(key) {
+    var table = MSG[lang] || MSG.ko;
+    return (table[key] !== undefined) ? table[key] : MSG.ko[key];
+  }
+
+  function normLang(value) {
+    var v = String(value || '').toLowerCase().replace(/_/g, '-');
+    if (v === 'vn' || v.indexOf('vi') === 0) return 'vi';
+    if (v.indexOf('zh') === 0) return 'zh';
+    if (v.indexOf('ja') === 0) return 'ja';
+    if (v.indexOf('ko') === 0) return 'ko';
+    if (v.indexOf('en') === 0) return 'en';
+    return '';
+  }
+
+  function isSpace(ch) {
+    var c = ch.charCodeAt(0);
+    return c === 32 || c === 9 || c === 10 || c === 13 || c === 12 || c === 11 || c === 160 || c === 65279;
+  }
+
+  /* 앞뒤 공백을 떼어 냅니다: [앞 공백, 가운데 글자, 뒤 공백] */
+  function splitEdge(raw) {
+    var a = 0, b = raw.length;
+    while (a < b && isSpace(raw.charAt(a))) a++;
+    while (b > a && isSpace(raw.charAt(b - 1))) b--;
+    return [raw.slice(0, a), raw.slice(a, b), raw.slice(b)];
+  }
+
+  /* 글자 하나를 바꿉니다. 앞뒤 공백은 그대로 두고, 바꾸기 전 한국어 원문을 노드에 기억해 둡니다 */
+  function swapText(node, to) {
+    var parts = splitEdge(node.nodeValue || '');
+    var core = parts[1];
+    if (!core) return;
+    /* 원문의 앞뒤 공백은 처음 본 그대로 기억해 두고 모든 언어에서 그대로 씁니다 */
+    if (node.__koLead === undefined) {
+      node.__koLead = parts[0];
+      node.__koTail = parts[2];
+    }
+    var key = (node.__koText !== undefined) ? node.__koText : core;
+    if (to === 'ko') {
+      if (node.__koText === undefined || core === node.__koText) return;
+      node.nodeValue = node.__koLead + node.__koText + node.__koTail;
+      return;
+    }
+    var entry = TEXT[key];
+    if (!entry || !entry[to]) return;
+    if (node.__koText === undefined) node.__koText = core;
+    var next = splitEdge(entry[to])[1];
+    if (core === next) return;
+    node.nodeValue = node.__koLead + next + node.__koTail;
+  }
+
+  var ATTR_NAMES = ['placeholder', 'aria-label', 'alt', 'title', 'data-title'];
+
+  function swapAttrs(el, to) {
+    for (var i = 0; i < ATTR_NAMES.length; i++) {
+      var name = ATTR_NAMES[i];
+      var val = el.getAttribute(name);
+      if (!val) continue;
+      var saved = (el.__koAttrs && el.__koAttrs[name] !== undefined) ? el.__koAttrs[name] : null;
+      var key = (saved !== null) ? saved : val;
+      if (to === 'ko') {
+        if (saved !== null && val !== saved) el.setAttribute(name, saved);
+        continue;
+      }
+      var entry = ATTR[key];
+      if (!entry || !entry[to]) continue;
+      if (!el.__koAttrs) el.__koAttrs = {};
+      el.__koAttrs[name] = key;
+      if (val !== entry[to]) el.setAttribute(name, entry[to]);
+    }
+  }
+
+  function updateLangUI() {
+    if (langSelect) langSelect.value = lang;
+    var chips = document.querySelectorAll('.lang-chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-lang') === lang ? 'true' : 'false');
+    }
+  }
+
+  function urlWithHash(hash) {
+    if (!/^https?:$/.test(location.protocol)) return hash;
+    return location.pathname + (lang === 'ko' ? '' : '?lang=' + lang) + hash;
+  }
+
+  /* 주소창에도 언어를 남겨, 해당 언어 화면 링크를 그대로 건넬 수 있게 합니다 */
+  function syncUrlParam() {
+    try {
+      if (!/^https?:$/.test(location.protocol) || !history.replaceState) return;
+      var url = new URL(location.href);
+      if (lang === 'ko') url.searchParams.delete('lang');
+      else url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url.pathname + (url.search || '') + url.hash);
+    } catch (e) {}
+  }
+
+  function applyLanguage(next, opts) {
+    lang = (LANGS.indexOf(next) >= 0) ? next : 'ko';
+
+    if (document.body) {
+      var walker = document.createTreeWalker(document.body, 4, null, false);
+      var nodes = [], node;
+      while ((node = walker.nextNode())) {
+        var parent = node.parentNode;
+        if (!parent) continue;
+        var tag = parent.nodeName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') continue;
+        nodes.push(node);
+      }
+      for (var i = 0; i < nodes.length; i++) swapText(nodes[i], lang);
+      var els = document.body.getElementsByTagName('*');
+      for (var j = 0; j < els.length; j++) swapAttrs(els[j], lang);
+    }
+
+    document.documentElement.lang = LANG_HTML[lang];
+    try { sessionStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    updateLangUI();
+
+    /* 화면에 그려 둔 것도 지금 언어로 다시 그립니다 */
+    if (galleryShow) galleryShow(galleryShown);
+    if (lastData) {
+      if (msgBox) msgBox.textContent = buildMessage(lastData);
+      prepareSmsLink(lastData);
+    }
+    if (!opts || opts.syncUrl !== false) syncUrlParam();
+  }
+
+  function initialLang() {
+    var q = '';
+    try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {
+      var m = location.search.match(/[?&]lang=([^&]*)/);
+      q = m ? decodeURIComponent(m[1]) : '';
+    }
+    var fromUrl = normLang(q);
+    if (fromUrl) return fromUrl;
+    try {
+      var stored = normLang(sessionStorage.getItem(LANG_KEY));
+      if (stored) return stored;
+    } catch (e) {}
+    return 'ko';
+  }
+
+  if (langSelect) {
+    langSelect.addEventListener('change', function () {
+      applyLanguage(normLang(this.value));
+    });
+  }
+
+  var langChips = document.querySelectorAll('.lang-chip');
+  for (var lci = 0; lci < langChips.length; lci++) {
+    langChips[lci].addEventListener('click', function () {
+      applyLanguage(normLang(this.getAttribute('data-lang')));
+      setMenu(false);
+    });
+  }
+
   /* ---------- 헤더 그림자 ---------- */
   function onScroll() {
     header.classList.toggle('is-scrolled', (window.pageYOffset || document.documentElement.scrollTop) > 6);
@@ -2171,7 +3395,7 @@
   function setMenu(open) {
     mobileMenu.classList.toggle('is-open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    menuBtn.setAttribute('aria-label', open ? t('menuClose') : t('menuOpen'));
   }
   menuBtn.addEventListener('click', function () {
     setMenu(!mobileMenu.classList.contains('is-open'));
@@ -2206,7 +3430,7 @@
       if (id === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       scrollToId(id);
       if (history.replaceState) {
-        try { history.replaceState(null, '', '#' + id); } catch (e) {}
+        try { history.replaceState(null, '', urlWithHash('#' + id)); } catch (e) {}
       }
     });
   }
@@ -2230,6 +3454,11 @@
       gEyebrow.textContent = gPhotos[i].getAttribute('data-eyebrow') || '';
       gTitle.textContent = gPhotos[i].getAttribute('data-title') || '';
       gIndex.textContent = ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + gPhotos.length).slice(-2);
+    };
+
+    galleryShow = function (i) {
+      galleryShown = i;
+      showGallery(i);
     };
 
     for (var t = 0; t < gThumbs.length; t++) {
@@ -2270,13 +3499,13 @@
   var copyBtn = document.getElementById('copy-address');
   var copyText = document.getElementById('copy-btn-text');
   var copyTimer = null;
-  var ADDRESS = '서울 강남구 청담동 122-35 신원아침도시마인 3층 312호';
+  function addressText() { return t('address'); }
 
   function copyFeedback(message) {
     if (!copyText) return;
     copyText.textContent = message;
     if (copyTimer) clearTimeout(copyTimer);
-    copyTimer = setTimeout(function () { copyText.textContent = '주소 복사하기'; }, 2600);
+    copyTimer = setTimeout(function () { copyText.textContent = t('copyAddr'); }, 2600);
   }
 
   function legacyCopy(text) {
@@ -2310,11 +3539,11 @@
 
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {
-      if (legacyCopy(ADDRESS)) {
-        copyFeedback('주소가 복사되었습니다');
+      if (legacyCopy(addressText())) {
+        copyFeedback(t('addrCopied'));
       } else {
         selectAddressText();
-        copyFeedback('길게 눌러 복사해 주세요');
+        copyFeedback(t('addrHold'));
       }
     });
   }
@@ -2325,8 +3554,18 @@
     var parts = value.split('-');
     if (parts.length !== 3) return value;
     var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    var week = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
-    return parts[0] + '년 ' + Number(parts[1]) + '월 ' + Number(parts[2]) + '일 (' + week + ')';
+    var w = d.getDay();
+    var y = parts[0], mo = Number(parts[1]), da = Number(parts[2]);
+    if (lang === 'en') {
+      return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][w] + ', ' +
+        ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo - 1] +
+        ' ' + da + ', ' + y;
+    }
+    if (lang === 'ja') return y + '年' + mo + '月' + da + '日（' + ['日', '月', '火', '水', '木', '金', '土'][w] + '）';
+    if (lang === 'zh') return y + '年' + mo + '月' + da + '日（周' + ['日', '一', '二', '三', '四', '五', '六'][w] + '）';
+    if (lang === 'vi') return ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'][w] + ', ' + da + ' tháng ' + mo + ', ' + y;
+    var week = ['일', '월', '화', '수', '목', '금', '토'][w];
+    return y + '년 ' + mo + '월 ' + da + '일 (' + week + ')';
   }
 
   function timeLabel() {
@@ -2338,13 +3577,13 @@
   /* ---------- 문자로 보낼 예약 내용 ---------- */
   function buildMessage(data) {
     var lines = [
-      '[Skin, body_CD 예약 신청]',
-      '성함: ' + data.name,
-      '연락처: ' + data.phone,
-      '프로그램: ' + data.program,
-      '희망 일시: ' + prettyDate(data.date) + ' ' + data.timeText
+      t('smsHead'),
+      t('kName') + ': ' + data.name,
+      t('kPhone') + ': ' + data.phone,
+      t('kProgram') + ': ' + data.program,
+      t('kWhen') + ': ' + prettyDate(data.date) + ' ' + data.timeText
     ];
-    if (data.memo) lines.push('요청사항: ' + data.memo);
+    if (data.memo) lines.push(t('kMemo') + ': ' + data.memo);
     return lines.join('\n');
   }
 
@@ -2395,13 +3634,13 @@
       var legacyOk = legacyCopy(text);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () {
-          copyFeedbackMsg('문자 내용이 복사되었습니다. 문자 앱에 붙여넣어 주세요.');
+          copyFeedbackMsg(t('msgCopied'));
         }, function () {
-          copyFeedbackMsg(legacyOk ? '문자 내용이 복사되었습니다. 문자 앱에 붙여넣어 주세요.' : '복사가 막혀 있어요. 위 내용을 길게 눌러 복사해 주세요.');
+          copyFeedbackMsg(legacyOk ? t('msgCopied') : t('msgBlocked'));
         });
         return;
       }
-      copyFeedbackMsg(legacyOk ? '문자 내용이 복사되었습니다. 문자 앱에 붙여넣어 주세요.' : '복사가 막혀 있어요. 위 내용을 길게 눌러 복사해 주세요.');
+      copyFeedbackMsg(legacyOk ? t('msgCopied') : t('msgBlocked'));
     });
   }
 
@@ -2410,9 +3649,19 @@
     smsLink.addEventListener('click', function () {
       setTimeout(function () {
         if (!copyStatus || copyStatus.textContent) return;
-        copyStatus.textContent = '문자 앱이 열리지 않으면 위 내용을 길게 눌러 복사한 뒤 ' + RES_PHONE + '로 보내 주세요.';
+        copyStatus.textContent = t('smsFallback');
       }, 1600);
     });
+  }
+
+  /* 지금 언어로 보이는 프로그램 이름 (보내는 문자에 그대로 들어갑니다) */
+  function programLabel() {
+    if (!programSelect || programSelect.selectedIndex < 0) return '';
+    var opt = programSelect.options[programSelect.selectedIndex];
+    if (!opt || !opt.value) return '';
+    var txt = String(opt.textContent || '');
+    if (txt.charAt(0) === '★') txt = txt.substring(1);
+    return splitEdge(txt)[1];
   }
 
   /* ---------- 제출 ---------- */
@@ -2420,6 +3669,8 @@
     node.focus();
     flash(node.parentNode);
   }
+
+  applyLanguage(initialLang(), { syncUrl: false });
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -2434,7 +3685,7 @@
     if (!phoneInput.value.trim()) { fieldError(phoneInput); return; }
 
     var data = {
-      program: programSelect.value,
+      program: programLabel(),
       date: dateInput.value,
       time: timeSelect.value,
       timeText: timeLabel(),
