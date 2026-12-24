@@ -67,6 +67,9 @@
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
   }
+  /* 일본어·중국어는 글자 사이에서 줄을 바꿀 수 있어야 문장이 칸을 넘지 않습니다 */
+  html[lang="ja"] body,
+  html[lang="zh-CN"] body { word-break: normal; }
   img { max-width: 100%; display: block; }
   h1, h2, h3, p { margin: 0; }
   a { color: inherit; }
@@ -851,12 +854,13 @@
     box-shadow: var(--shadow-md);
   }
   @media (min-width: 560px) { .ebook-card { padding: 28px 26px; } }
+  .ebook-card + .ebook-card { margin-top: 22px; }
   @media (min-width: 860px) {
-    .ebook-card { grid-template-columns: 170px minmax(0, 1fr) 232px; gap: 24px; padding: 28px 26px; }
+    .ebook-card { grid-template-columns: 170px minmax(0, 1fr) 258px; gap: 22px; padding: 26px 24px; }
     .ebook-cover { width: 100%; }
   }
   @media (min-width: 1080px) {
-    .ebook-card { grid-template-columns: 190px minmax(0, 1fr) 250px; gap: 30px; padding: 32px 32px; }
+    .ebook-card { grid-template-columns: 190px minmax(0, 1fr) 296px; gap: 26px; padding: 30px 30px; }
   }
 
   .ebook-cover {
@@ -880,9 +884,15 @@
   html[lang="vi"] .ebook-cover-img[data-ebook-lang="vi"] { display: block; }
   /* 스페인어판 전자책은 아직 없어 영어판 표지를 보여 줍니다 */
   html[lang="es"] .ebook-cover-img[data-ebook-lang="en"] { display: block; }
+  /* 2권은 한국어·영어 표지만 있어, 일본어·중국어·베트남어 화면에서는 영어 표지를 보여 줍니다 */
+  html[lang="ja"] .ebook-card--book2 .ebook-cover-img[data-ebook-lang="en"],
+  html[lang="zh-CN"] .ebook-card--book2 .ebook-cover-img[data-ebook-lang="en"],
+  html[lang="vi"] .ebook-card--book2 .ebook-cover-img[data-ebook-lang="en"] { display: block; }
+  .ebook-cover-img.is-tall { aspect-ratio: 560 / 896; }
 
   .ebook-copy .eyebrow { font-size: .68rem; }
-  .ebook-copy h2 {
+  .ebook-copy h2,
+  .ebook-copy h3 {
     margin-top: 6px;
     font-family: var(--font-serif);
     font-size: 1.3rem;
@@ -891,7 +901,14 @@
     letter-spacing: -.015em;
     color: var(--wood-900);
   }
-  @media (min-width: 560px) { .ebook-copy h2 { font-size: 1.48rem; } }
+  @media (min-width: 560px) { .ebook-copy h2, .ebook-copy h3 { font-size: 1.48rem; } }
+  .ebook-kicker {
+    margin-top: 6px;
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--sage-700);
+  }
   .ebook-sub {
     margin-top: 10px;
     font-size: .89rem;
@@ -932,60 +949,56 @@
     font-weight: 600;
     color: var(--wood-700);
   }
-  .ebook-intl { margin-top: 14px; }
-  .btn-ebook {
+  .ebook-store-label {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--sage-600);
+  }
+  .ebook-price span { display: none; }
+  html[lang="ko"] .ebook-price span[data-price="ko"],
+  html[lang="en"] .ebook-price span[data-price="en"],
+  html[lang="ja"] .ebook-price span[data-price="ja"],
+  html[lang="es"] .ebook-price span[data-price="es"],
+  html[lang="zh-CN"] .ebook-price span[data-price="zh"],
+  html[lang="vi"] .ebook-price span[data-price="vi"] { display: inline; }
+
+  .ebook-stores { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .store-link {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 50px;
-    padding: 13px 16px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, var(--wood-800) 0%, var(--wood-900) 100%);
-    color: var(--sand-50);
-    text-decoration: none;
-    font-size: .9rem;
-    font-weight: 700;
-    letter-spacing: .01em;
-    box-shadow: 0 12px 22px -14px rgba(46, 32, 22, .95);
-    transition: opacity .2s, transform .2s;
-  }
-  .btn-ebook .ic { color: var(--sand-200); }
-  .btn-ebook:hover { opacity: .94; transform: translateY(-1px); }
-  .btn-ebook:active { transform: translateY(1px); }
-  .ebook-note { margin-top: 10px; font-size: .72rem; line-height: 1.55; color: var(--wood-700); }
-
-  .ebook-ko { display: none; margin-top: 12px; }
-  html[lang="ko"] .ebook-ko { display: block; }
-  html[lang="ko"] .ebook-intl { display: none; }
-  .ebook-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: var(--sage-100);
-    color: var(--sage-700);
-    font-size: .74rem;
-    font-weight: 700;
-  }
-  .ebook-ko-note { margin-top: 9px; font-size: .77rem; line-height: 1.6; color: var(--wood-700); }
-  .ebook-langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 11px; }
-  .ebook-langs a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 38px;
+    gap: 6px;
+    min-height: 40px;
     padding: 7px 11px;
     border: 1px solid var(--sand-300);
-    border-radius: 999px;
-    background: var(--sand-50);
+    border-radius: 12px;
+    background: #FFFFFF;
     color: var(--wood-900);
-    font-size: .78rem;
-    font-weight: 600;
+    text-align: left;
     text-decoration: none;
-    transition: background .2s, border-color .2s;
+    font-size: .75rem;
+    line-height: 1.35;
+    transition: background .2s, border-color .2s, transform .2s;
   }
-  .ebook-langs a:hover { background: #FFFFFF; border-color: var(--wood-700); }
+  .store-link:hover { background: var(--sand-50); border-color: var(--wood-700); transform: translateY(-1px); }
+  .store-link:active { transform: translateY(1px); }
+  .store-link .store-name { font-weight: 700; white-space: nowrap; }
+  .store-link .store-detail { margin-left: auto; color: var(--wood-700); font-weight: 600; white-space: nowrap; }
+  .store-link .ic { flex-shrink: 0; color: var(--wood-700); opacity: .65; }
+  .store-link.is-primary {
+    min-height: 50px;
+    padding: 10px 13px;
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--wood-800) 0%, var(--wood-900) 100%);
+    color: var(--sand-50);
+    font-size: .82rem;
+    box-shadow: 0 12px 22px -14px rgba(46, 32, 22, .95);
+  }
+  .store-link.is-primary:hover { background: linear-gradient(135deg, var(--wood-800) 0%, var(--wood-900) 100%); opacity: .94; }
+  .store-link.is-primary .store-detail { color: var(--sand-200); }
+  .store-link.is-primary .ic { color: var(--sand-200); opacity: 1; }
+  .ebook-note { margin-top: 10px; font-size: .72rem; line-height: 1.55; color: var(--wood-700); }
 
   /* ==================== 5. RESERVATION ==================== */
   .reservation { background: var(--sand-50); }
@@ -2084,7 +2097,14 @@
   <!-- ==================== 4-B. E-BOOK ==================== -->
   <section class="section ebook" id="ebook" aria-labelledby="ebook-title">
     <div class="container">
-      <div class="ebook-card">
+      <div class="section-head">
+        <p class="eyebrow">Books &amp; E-Books</p>
+        <h2 id="ebook-title">이춘화 원장의 책</h2>
+        <p class="sub">40년 현장에서 쌓은 피부관리 비법과 경매 20년의 기록, 두 권의 전자책을 국내는 크몽에서, 해외는 아마존 킨들과 검로드에서 판매하고 있습니다.</p>
+      </div>
+
+      <!-- 1권 -->
+      <article class="ebook-card">
         <div class="ebook-cover" aria-hidden="true">
           <img class="ebook-cover-img" data-ebook-lang="ko" src="ebook_cover_ko.jpg" alt="" width="560" height="794" loading="lazy">
           <img class="ebook-cover-img" data-ebook-lang="en" src="ebook_cover_en.jpg" alt="" width="560" height="794" loading="lazy">
@@ -2094,8 +2114,8 @@
         </div>
 
         <div class="ebook-copy">
-          <p class="eyebrow">Home Care E-Book</p>
-          <h2 id="ebook-title">40년 경력 피부관리사 이춘화 원장의 홈케어 비법 전자책</h2>
+          <p class="eyebrow">Book 1 · Home Care E-Book</p>
+          <h3>40년 경력 피부관리사 이춘화 원장의 홈케어 비법 전자책</h3>
           <p class="ebook-sub">유명 연예인을 40년 동안 관리하며 쌓은 클렌징·보습·자외선·마사지·루틴까지, 원장이 직접 알려 주는 홈케어 비법을 담은 PDF 전자책입니다.</p>
           <ul class="ebook-points">
             <li><svg class="ic ic--13" aria-hidden="true"><use href="#i-check"></use></svg><span>클렌징 · 보습 · 자외선 · 마사지 · 루틴 5장 구성</span></li>
@@ -2105,29 +2125,95 @@
         </div>
 
         <div class="ebook-buy">
-          <p class="ebook-price">$15</p>
+          <p class="ebook-store-label">판매처</p>
+          <p class="ebook-price"><span data-price="ko">₩19,000</span><span data-price="en">$9.99</span><span data-price="ja">$9.99</span><span data-price="es">$9.99</span><span data-price="zh">$15</span><span data-price="vi">$15</span></p>
           <p class="ebook-format">PDF 전자책 · 약 20쪽</p>
 
-          <div class="ebook-intl">
-            <a class="btn-ebook" id="ebook-buy" href="https://skinhome.gumroad.com/l/skin-care-40-years-en" target="_blank" rel="noopener noreferrer" aria-label="전자책 구매하기 · $15 (새 창에서 열기)">
-              <span>전자책 구매하기</span>
-              <svg class="ic ic--15" aria-hidden="true"><use href="#i-external"></use></svg>
+          <div class="ebook-stores">
+            <a class="store-link" data-primary="ko" href="https://kmong.com/gig/932782" target="_blank" rel="noopener noreferrer">
+              <span class="store-name">크몽</span>
+              <span class="store-detail">한국어 · ₩19,000</span>
+              <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
             </a>
-            <p class="ebook-note">결제와 다운로드는 검로드(Gumroad)에서 진행됩니다.</p>
+            <a class="store-link" data-primary="en" href="https://www.amazon.com/dp/B0HX2WYH7F" target="_blank" rel="noopener noreferrer">
+              <span class="store-name">Amazon Kindle</span>
+              <span class="store-detail">English · $9.99</span>
+              <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+            <a class="store-link" data-primary="ja" href="https://www.amazon.com/dp/B0HTKC8L82" target="_blank" rel="noopener noreferrer">
+              <span class="store-name">Amazon Kindle</span>
+              <span class="store-detail">日本語 · $9.99</span>
+              <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+            <a class="store-link" data-primary="es" href="https://www.amazon.com/dp/B0HX7LF9J7" target="_blank" rel="noopener noreferrer">
+              <span class="store-name">Amazon Kindle</span>
+              <span class="store-detail">Español · $9.99</span>
+              <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+            <a class="store-link" href="https://skinhome.gumroad.com/l/skin-care-40-years-en" target="_blank" rel="noopener noreferrer">
+              <span class="store-name">Gumroad PDF</span>
+              <span class="store-detail">English · $15</span>
+              <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+            <a class="store-link" href="https://skinhome.gumroad.com/l/skin-care-40-years-ja" target="_blank" rel="noopener noreferrer">
+              <span class="store-name">Gumroad PDF</span>
+              <span class="store-detail">日本語 · $15</span>
+              <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+            <a class="store-link" data-primary="zh" href="https://skinhome.gumroad.com/l/skin-care-40-years-zh" target="_blank" rel="noopener noreferrer">
+              <span class="store-name">Gumroad PDF</span>
+              <span class="store-detail">简体中文 · $15</span>
+              <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+            <a class="store-link" data-primary="vi" href="https://skinhome.gumroad.com/l/skin-care-40-years-vi" target="_blank" rel="noopener noreferrer">
+              <span class="store-name">Gumroad PDF</span>
+              <span class="store-detail">Tiếng Việt · $15</span>
+              <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
           </div>
-
-          <div class="ebook-ko">
-            <span class="ebook-badge">국내 출간 준비 중</span>
-            <p class="ebook-ko-note">한국어판은 크몽 심사 중입니다. 해외 4개 국어판은 지금 구매하실 수 있습니다.</p>
-            <div class="ebook-langs">
-              <a href="https://skinhome.gumroad.com/l/skin-care-40-years-en" target="_blank" rel="noopener noreferrer" aria-label="English edition (opens in a new window)">English</a>
-              <a href="https://skinhome.gumroad.com/l/skin-care-40-years-ja" target="_blank" rel="noopener noreferrer" aria-label="Japanese edition (opens in a new window)">日本語</a>
-              <a href="https://skinhome.gumroad.com/l/skin-care-40-years-zh" target="_blank" rel="noopener noreferrer" aria-label="Chinese edition (opens in a new window)">简体中文</a>
-              <a href="https://skinhome.gumroad.com/l/skin-care-40-years-vi" target="_blank" rel="noopener noreferrer" aria-label="Vietnamese edition (opens in a new window)">Tiếng Việt</a>
-            </div>
-          </div>
+          <p class="ebook-note">결제와 다운로드는 각 판매처에서 진행됩니다.</p>
         </div>
-      </div>
+      </article>
+
+      <!-- 2권 -->
+      <article class="ebook-card ebook-card--book2">
+        <div class="ebook-cover" aria-hidden="true">
+          <img class="ebook-cover-img is-tall" data-ebook-lang="ko" src="ebook2_cover_ko.jpg" alt="" width="560" height="896" loading="lazy">
+          <img class="ebook-cover-img is-tall" data-ebook-lang="en" src="ebook2_cover_en.jpg" alt="" width="560" height="896" loading="lazy">
+        </div>
+
+        <div class="ebook-copy">
+          <p class="eyebrow">Book 2 · Wealth &amp; Life</p>
+          <h3>10억으로 100억처럼 쓰는 지혜</h3>
+          <p class="ebook-kicker">청담동 40년 · 경매 20년의 기록</p>
+          <p class="ebook-sub">청담동에서 40년, 경매 20년. 돈을 잘 쓰는 법부터 건강과 마음가짐, 예술을 가까이하는 삶까지, 원장이 직접 겪으며 깨달은 지혜를 담은 두 번째 전자책입니다.</p>
+          <ul class="ebook-points">
+            <li><svg class="ic ic--13" aria-hidden="true"><use href="#i-check"></use></svg><span>10억을 100억처럼 쓰는 돈 관리의 지혜</span></li>
+            <li><svg class="ic ic--13" aria-hidden="true"><use href="#i-check"></use></svg><span>경매 20년 · 200여 회 입찰의 성공과 실패</span></li>
+            <li><svg class="ic ic--13" aria-hidden="true"><use href="#i-check"></use></svg><span>건강·운동·예술·사람을 대하는 삶의 태도</span></li>
+          </ul>
+        </div>
+
+        <div class="ebook-buy">
+          <p class="ebook-store-label">판매처</p>
+          <p class="ebook-price"><span data-price="ko">₩15,000</span><span data-price="en">$9.99</span><span data-price="ja">$9.99</span><span data-price="es">$9.99</span><span data-price="zh">$9.99</span><span data-price="vi">$9.99</span></p>
+          <p class="ebook-format">PDF 전자책 · 31쪽</p>
+
+          <div class="ebook-stores" data-fallback-en="true">
+            <a class="store-link" data-primary="ko" href="https://kmong.com/gig/975329" target="_blank" rel="noopener noreferrer">
+              <span class="store-name">크몽</span>
+              <span class="store-detail">한국어 · ₩15,000</span>
+              <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+            <a class="store-link" data-primary="en" href="https://www.amazon.com/dp/B0HX85RK17" target="_blank" rel="noopener noreferrer">
+              <span class="store-name">Amazon Kindle</span>
+              <span class="store-detail">English · $9.99</span>
+              <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+          </div>
+          <p class="ebook-note">결제와 다운로드는 각 판매처에서 진행됩니다.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -3450,6 +3536,90 @@
     "ja": "韓国語版はKmongで審査中です。海外向け4言語版は現在ご購入いただけます。",
     "vi": "Bản tiếng Hàn đang được Kmong xét duyệt. Bốn bản ngôn ngữ nước ngoài đã mở bán ngay.",
     "es": "La edición en coreano está en revisión en Kmong. Las cuatro ediciones en otros idiomas ya están a la venta."
+  },
+  "이춘화 원장의 책": {
+    "en": "Books by Lee Chun-hwa",
+    "zh": "Lee Chun-hwa 的电子书",
+    "ja": "イ・チュンファ院長の著書",
+    "vi": "Sách của Lee Chun-hwa",
+    "es": "Los libros de Lee Chun-hwa"
+  },
+  "40년 현장에서 쌓은 피부관리 비법과 경매 20년의 기록, 두 권의 전자책을 국내는 크몽에서, 해외는 아마존 킨들과 검로드에서 판매하고 있습니다.": {
+    "en": "Two e-books — forty years of hands-on skin-care wisdom and twenty years of property auctions. Available in Korea on Kmong, and worldwide on Amazon Kindle and Gumroad.",
+    "zh": "两本电子书，收录了四十年现场积累的护肤秘诀与二十年拍卖的经历。韩国国内可在 Kmong 购买，海外可在 Amazon Kindle 和 Gumroad 购买。",
+    "ja": "四十年の現場で培ったスキンケアの秘訣と、競売二十年の記録をまとめた二冊の電子書籍です。韓国国内はKmong、海外はAmazon KindleとGumroadで販売しています。",
+    "vi": "Hai cuốn sách điện tử ghi lại bí quyết chăm sóc da đúc kết từ bốn mươi năm tại chỗ và hai mươi năm đấu giá. Tại Hàn Quốc mua trên Kmong, ở nước ngoài mua trên Amazon Kindle và Gumroad.",
+    "es": "Dos e-books que reúnen cuarenta años de experiencia en cuidado de la piel y veinte años de subastas. En Corea, a la venta en Kmong; en el extranjero, en Amazon Kindle y Gumroad."
+  },
+  "판매처": {
+    "en": "Where to buy",
+    "zh": "购买渠道",
+    "ja": "販売先",
+    "vi": "Nơi mua",
+    "es": "Dónde comprar"
+  },
+  "크몽": {
+    "en": "Kmong",
+    "zh": "Kmong",
+    "ja": "Kmong",
+    "vi": "Kmong",
+    "es": "Kmong"
+  },
+  "결제와 다운로드는 각 판매처에서 진행됩니다.": {
+    "en": "Payment and download are handled by each store.",
+    "zh": "支付与下载在相应平台进行。",
+    "ja": "お支払いとダウンロードは各販売サイトで行います。",
+    "vi": "Thanh toán và tải xuống được thực hiện tại nơi bán.",
+    "es": "El pago y la descarga se realizan en cada tienda."
+  },
+  "10억으로 100억처럼 쓰는 지혜": {
+    "en": "Living Like $7.5 Million on $750,000",
+    "zh": "用10亿活出100亿的智慧",
+    "ja": "約1億円で10億円のように暮らす知恵",
+    "vi": "Trí tuệ chi tiêu 1 tỷ won như thể có 10 tỷ won",
+    "es": "Vivir como si tuvieras 7,5 millones con 750.000"
+  },
+  "청담동 40년 · 경매 20년의 기록": {
+    "en": "A 40-Year Korean Aesthetician’s Real-World Wisdom on Wealth, Auctions & Life",
+    "zh": "清潭洞40年 · 拍卖20年的记录",
+    "ja": "清潭洞40年・競売20年の人生記録",
+    "vi": "40 năm ở Cheongdam · 20 năm đấu giá",
+    "es": "Sabiduría real de 40 años en Seúl sobre dinero, subastas y vida"
+  },
+  "청담동에서 40년, 경매 20년. 돈을 잘 쓰는 법부터 건강과 마음가짐, 예술을 가까이하는 삶까지, 원장이 직접 겪으며 깨달은 지혜를 담은 두 번째 전자책입니다.": {
+    "en": "Forty years in Cheongdam-dong, twenty years of auctions. From learning how to spend money well to health, peace of mind and a life close to art — the second e-book gathers the wisdom the director has earned firsthand.",
+    "zh": "在清潭洞四十年、拍卖二十年。从如何用好钱，到健康、心态与亲近艺术的生活，这是院长亲身体悟的智慧凝成的第二本电子书。",
+    "ja": "清潭洞で四十年、競売二十年。お金の上手な使い方から健康、心の持ち方、芸術に親しむ暮らしまで、院長が自ら経験して得た知恵をまとめた二冊目の電子書籍です。",
+    "vi": "Bốn mươi năm ở Cheongdam, hai mươi năm đấu giá. Từ cách tiêu tiền khôn ngoan đến sức khỏe, tâm thế sống và đời sống gần gũi với nghệ thuật — cuốn sách điện tử thứ hai tập hợp trí tuệ người viết tự trải nghiệm mà đúc kết.",
+    "es": "Cuarenta años en Cheongdam-dong, veinte años de subastas. Desde cómo gastar bien el dinero hasta la salud, la actitud mental y una vida cercana al arte: el segundo e-book reúne la sabiduría que la directora ha aprendido en primera persona."
+  },
+  "10억을 100억처럼 쓰는 돈 관리의 지혜": {
+    "en": "Money wisdom: spending like $7.5 million on $750,000",
+    "zh": "用10亿活出100亿的理财智慧",
+    "ja": "10億を100億のように使うお金の知恵",
+    "vi": "Trí tuệ tiêu tiền: 1 tỷ won như 10 tỷ won",
+    "es": "Sabiduría con el dinero: 750.000 como 7,5 millones"
+  },
+  "경매 20년 · 200여 회 입찰의 성공과 실패": {
+    "en": "Twenty years of auctions: the successes and failures of 200+ bids",
+    "zh": "拍卖二十年 · 两百多次投标的成功与失败",
+    "ja": "競売二十年・二百回を超える入札の成功と失敗",
+    "vi": "Hai mươi năm đấu giá: thành công và thất bại qua hơn 200 lần đặt giá",
+    "es": "Veinte años de subastas: aciertos y fracasos de más de 200 pujas"
+  },
+  "건강·운동·예술·사람을 대하는 삶의 태도": {
+    "en": "Health, exercise, art and the way we treat people",
+    "zh": "健康、运动、艺术与待人的态度",
+    "ja": "健康・運動・芸術、そして人と向き合う姿勢",
+    "vi": "Sức khỏe, vận động, nghệ thuật và cách đối nhân xử thế",
+    "es": "Salud, ejercicio, arte y la actitud ante los demás"
+  },
+  "PDF 전자책 · 31쪽": {
+    "en": "PDF e-book · 31 pages",
+    "zh": "PDF 电子书 · 31 页",
+    "ja": "PDF電子書籍・31ページ",
+    "vi": "Sách điện tử PDF · 31 trang",
+    "es": "E-book en PDF · 31 páginas"
   }
 };
   var ATTR = {
@@ -3689,20 +3859,35 @@
   var galleryShow = null;
   var galleryShown = 0;
 
-  /* 지금 언어에 맞는 검로드 판매 주소로 전자책 구매 버튼을 연결합니다
-     (스페인어판은 아직 검로드에 없어 영어판으로 연결됩니다) */
-  var EBOOK_URL = {
-    en: 'https://skinhome.gumroad.com/l/skin-care-40-years-en',
-    ja: 'https://skinhome.gumroad.com/l/skin-care-40-years-ja',
-    zh: 'https://skinhome.gumroad.com/l/skin-care-40-years-zh',
-    vi: 'https://skinhome.gumroad.com/l/skin-care-40-years-vi'
-  };
+  /* 책 판매처를 페이지의 기본 순서대로 기억해 둡니다.
+     언어를 바꾸면 그 언어에 맞는 판매처를 맨 위에 올리고 어둡게 강조합니다.
+     2권처럼 그 언어 판매처가 없으면 영어판(Amazon Kindle)을 올립니다. */
+  var EBOOK_LISTS = [];
+  (function () {
+    var lists = document.querySelectorAll('.ebook-stores');
+    for (var i = 0; i < lists.length; i++) {
+      EBOOK_LISTS.push({
+        el: lists[i],
+        links: Array.prototype.slice.call(lists[i].querySelectorAll('.store-link'))
+      });
+    }
+  })();
 
   function updateEbook() {
-    var buy = document.getElementById('ebook-buy');
-    if (!buy) return;
-    var key = (lang === 'ko') ? 'en' : lang;
-    buy.setAttribute('href', EBOOK_URL[key] || EBOOK_URL.en);
+    for (var i = 0; i < EBOOK_LISTS.length; i++) {
+      var list = EBOOK_LISTS[i].el;
+      var links = EBOOK_LISTS[i].links;
+      var pick = null, fallbackEn = null;
+      for (var j = 0; j < links.length; j++) {
+        links[j].classList.remove('is-primary');
+        if (links[j].getAttribute('data-primary') === lang) pick = links[j];
+        if (links[j].getAttribute('data-primary') === 'en') fallbackEn = links[j];
+      }
+      if (!pick && list.getAttribute('data-fallback-en') === 'true') pick = fallbackEn;
+      if (pick) pick.classList.add('is-primary');
+      for (var k = 0; k < links.length; k++) list.appendChild(links[k]);
+      if (pick) list.insertBefore(pick, list.firstChild);
+    }
   }
 
   function tr(key) {
