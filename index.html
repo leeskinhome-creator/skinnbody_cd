@@ -882,10 +882,11 @@
   html[lang="ja"] .ebook-cover-img[data-ebook-lang="ja"],
   html[lang="zh-CN"] .ebook-cover-img[data-ebook-lang="zh"],
   html[lang="vi"] .ebook-cover-img[data-ebook-lang="vi"] { display: block; }
-  /* 스페인어판 전자책은 아직 없어 영어판 표지를 보여 줍니다 */
-  html[lang="es"] .ebook-cover-img[data-ebook-lang="en"] { display: block; }
-  /* 2권은 한국어·영어 표지만 있어, 일본어·중국어·베트남어 화면에서는 영어 표지를 보여 줍니다 */
-  html[lang="ja"] .ebook-card--book2 .ebook-cover-img[data-ebook-lang="en"],
+  /* 1권 스페인어판 표지는 아직 없어 스페인어 화면에서는 영어판 표지를 보여 줍니다 */
+  html[lang="es"] .ebook-card:not(.ebook-card--book2) .ebook-cover-img[data-ebook-lang="en"] { display: block; }
+  /* 2권 스페인어 표지 */
+  html[lang="es"] .ebook-card--book2 .ebook-cover-img[data-ebook-lang="es"] { display: block; }
+  /* 2권은 중국어·베트남어 표지가 없어, 그 화면에서는 영어 표지를 보여 줍니다 */
   html[lang="zh-CN"] .ebook-card--book2 .ebook-cover-img[data-ebook-lang="en"],
   html[lang="vi"] .ebook-card--book2 .ebook-cover-img[data-ebook-lang="en"] { display: block; }
   .ebook-cover-img.is-tall { aspect-ratio: 560 / 896; }
@@ -2180,6 +2181,8 @@
         <div class="ebook-cover" aria-hidden="true">
           <img class="ebook-cover-img is-tall" data-ebook-lang="ko" src="ebook2_cover_ko.jpg" alt="" width="560" height="896" loading="lazy">
           <img class="ebook-cover-img is-tall" data-ebook-lang="en" src="ebook2_cover_en.jpg" alt="" width="560" height="896" loading="lazy">
+          <img class="ebook-cover-img is-tall" data-ebook-lang="ja" src="ebook2_cover_ja.jpg" alt="" width="560" height="896" loading="lazy">
+          <img class="ebook-cover-img is-tall" data-ebook-lang="es" src="ebook2_cover_es.jpg" alt="" width="560" height="896" loading="lazy">
         </div>
 
         <div class="ebook-copy">
@@ -2208,6 +2211,16 @@
             <a class="store-link" data-primary="en" href="https://www.amazon.com/dp/B0HX85RK17" target="_blank" rel="noopener noreferrer">
               <span class="store-name">Amazon Kindle</span>
               <span class="store-detail">English · $9.99</span>
+              <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+            <a class="store-link" data-primary="ja" href="https://www.amazon.com/dp/B0HW6MV4R3" target="_blank" rel="noopener noreferrer">
+              <span class="store-name">Amazon Kindle</span>
+              <span class="store-detail">日本語 · $9.99</span>
+              <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+            <a class="store-link" data-primary="es" href="https://www.amazon.com/dp/B0HXXVYBMR" target="_blank" rel="noopener noreferrer">
+              <span class="store-name">Amazon Kindle</span>
+              <span class="store-detail">Español · $9.99</span>
               <svg class="ic ic--13" aria-hidden="true"><use href="#i-external"></use></svg>
             </a>
           </div>
